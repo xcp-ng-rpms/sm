@@ -1,0 +1,27 @@
+From e717915fe81b141c83492a053c4f7f464539f69e Mon Sep 17 00:00:00 2001
+From: Antoine Bartuccio <antoine.bartuccio@vates.tech>
+Date: Tue, 1 Dec 2026 15:53:47 +0100
+Subject: [PATCH] fix(lvm): Double check for RAW format
+
+We already check that all volumes involved in a vdi_revert are of a
+COW type. There is no need to test it again in the lvm implementation.
+
+Signed-off-by: Antoine Bartuccio <antoine.bartuccio@vates.tech>
+---
+ drivers/LVMSR.py | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/drivers/LVMSR.py b/drivers/LVMSR.py
+index 71dcd066..449cdda2 100755
+--- a/drivers/LVMSR.py
++++ b/drivers/LVMSR.py
+@@ -1969,9 +1969,6 @@ class LVMVDI(VDI.VDI):
+         if self.sr.legacyMode:
+             raise xs_errors.XenError('Unimplemented', opterr='In legacy mode')
+ 
+-        if not VdiType.isCowImage(self.vdi_type):
+-            raise xs_errors.XenError('Unimplemented', opterr='RAW formats not supported')
+-
+         # Ensure that every involved VDIs aren't RAW
+         for vdi in [self, dest]:
+             vdi._loadThis()

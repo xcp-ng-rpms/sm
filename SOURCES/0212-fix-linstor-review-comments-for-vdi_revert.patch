@@ -1,0 +1,83 @@
+From 6dfc4283dd56cd49ccff991dd2e6e25a30626759 Mon Sep 17 00:00:00 2001
+From: Antoine Bartuccio <antoine.bartuccio@vates.tech>
+Date: Tue, 1 Dec 2026 14:18:33 +0100
+Subject: [PATCH] fix(linstor): review comments for vdi_revert
+
+Signed-off-by: Antoine Bartuccio <antoine.bartuccio@vates.tech>
+---
+ drivers/LinstorSR.py        | 13 +++++--------
+ drivers/linstorjournaler.py |  4 ++--
+ 2 files changed, 7 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/LinstorSR.py b/drivers/LinstorSR.py
+index c3b4f7c1..594fab43 100755
+--- a/drivers/LinstorSR.py
++++ b/drivers/LinstorSR.py
+@@ -345,7 +345,7 @@ class RevertLogEntry(BaseLogEntry):
+         return cls(
+             dest=RevertLogDestinationVDI.from_dict(data["dest"]),  # type: ignore # Version checked
+             src=RevertLogVDI.from_dict(data["src"]),  # type: ignore # Version checked
+-            inserted=RevertLogVDI.from_dict(data["inserted"]) #type: ignore # Version checked
++            inserted=RevertLogVDI.from_dict(data["inserted"]) # type: ignore # Version checked
+         )
+ 
+ # ==============================================================================
+@@ -551,13 +551,13 @@ class LinstorSR(SR.SR):
+                             try:
+                                 self._reconnect()
+                             except Exception:
+-                                raise e
++                                raise e from e
+                         journaler = self._get_journaler()
+                         if self._has_critical_journals(journaler):
+                             raise xs_errors.XenError(
+                                 "SRUnavailable", opterr="Critical journals are pending. A scan is required."
+                             )
+-                        raise e
++                        raise
+                     self._vdi_shared_time = time.time()
+ 
+             if self.srcmd.cmd != 'sr_create' and self.srcmd.cmd != 'sr_detach':
+@@ -615,7 +615,7 @@ class LinstorSR(SR.SR):
+                         ) or len(
+                             journaler.get_all(LinstorJournaler.INFLATE)
+                         ) or len(
+-                            self._journaler.get_all(LinstorJournaler.CLONE)
++                            journaler.get_all(LinstorJournaler.CLONE)
+                         )
+ 
+                         if load_vdis:
+@@ -949,7 +949,7 @@ class LinstorSR(SR.SR):
+ 
+     def _has_critical_journals(self, journaler) -> bool:
+         for key in self._CRITICAL_JOURNALS:
+-            if any(journaler.getAll(key)):
++            if any(journaler.get_all(key)):
+                 return True
+         return False
+ 
+@@ -2566,9 +2566,6 @@ class LinstorVDI(VDI.VDI):
+         elif depth >= self.linstorcowutil.cowutil.getMaxChainLength():
+             raise xs_errors.XenError('SnapshotChainTooLong')
+ 
+-        if not VdiType.isCowImage(self.vdi_type):
+-            return # There is no depth concept outside of cow images
+-
+     def update_from_disk(self):
+         """Update properties based on the disk content"""
+ 
+diff --git a/drivers/linstorjournaler.py b/drivers/linstorjournaler.py
+index 8642ca7e..b9565a0c 100755
+--- a/drivers/linstorjournaler.py
++++ b/drivers/linstorjournaler.py
+@@ -45,8 +45,8 @@ class LinstorJournaler:
+     CLONE = 'clone'
+     INFLATE = 'inflate'
+     ZERO = 'zero'
+-    REVERT = "revert"
+-    INSERT_CLONE = "insert-clone"
++    REVERT = 'revert'
++    INSERT_CLONE = 'insert-clone'
+ 
+     @staticmethod
+     def default_logger(*args):

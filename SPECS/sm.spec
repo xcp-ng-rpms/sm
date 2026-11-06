@@ -9,7 +9,7 @@
 Summary: sm - XCP storage managers
 Name:    sm
 Version: 3.2.12
-Release: %{?xsrel}.2%{?dist}
+Release: %{?xsrel}.3.0%{?dist}
 License: LGPL
 URL:  https://github.com/xapi-project/sm
 Source0: sm-3.2.12.tar.gz
@@ -292,6 +292,25 @@ Patch0190: 0190-doc-linstor-fix-wrong-comments-on-_call_local_method.patch
 Patch0191: 0191-fix-linstor-wrong-handling-of-timeout-on-LINSTOR-HA-.patch
 Patch0192: 0192-fix-linstor-health-check-helper-broken-due-to-API-ch.patch
 Patch0193: 0193-fix-ZFSSR-add-missing-capabilities-in-ZFS-SR-driver-.patch
+Patch0194: 0194-fix-linstor-improve-ss-command-speed-184.patch
+Patch0195: 0195-feat-filesr-support-vdi_revert-on-FileSR.patch
+Patch0196: 0196-fix-remove-vdi_revert-command-uuid-workaround.patch
+Patch0197: 0197-fix-apply-review-comments-for-vdi_revert.patch
+Patch0198: 0198-fix-filesr-keep-CBT-chain-usable-after-vdi_revert.patch
+Patch0199: 0199-fix-cleanup-untag-relinking-on-leaves-moved-during-c.patch
+Patch0200: 0200-fix-tests-Broken-cbt-test.patch
+Patch0201: 0201-feat-lvmsr-support-vdi_revert-on-lvm.patch
+Patch0202: 0202-fix-adapt-snapshotof-test-with-_determineType-fix.patch
+Patch0203: 0203-fix-remove-tap_pause-usage.patch
+Patch0204: 0204-fix-lvmsr-keep-CBT-chain-usable-after-vdi_revert.patch
+Patch0205: 0205-refactor-share-vdi_revert-CBT-rollback-and-cbtlog-LV.patch
+Patch0206: 0206-refactor-create-a-context-manager-for-Lock-objects.patch
+Patch0207: 0207-fix-lvmsr-Can-t-determine-VDI-type-with-uninitialize.patch
+Patch0208: 0208-fix-lvmsr-fix-crash-due-to-race-condition-with-gc-an.patch
+Patch0209: 0209-fix-lvm-Double-check-for-RAW-format.patch
+Patch0210: 0210-feat-linstor-implement-vdi_revert.patch
+Patch0211: 0211-fix-remove-usage-of-tap_pause-context-manager.patch
+Patch0212: 0212-fix-linstor-review-comments-for-vdi_revert.patch
 
 %description
 This package contains storage backends used in XCP
@@ -473,6 +492,7 @@ cp -r htmlcov %{buildroot}/htmlcov
 /opt/xensource/sm/iscsilib.py
 /opt/xensource/sm/fcoelib.py
 /opt/xensource/sm/journaler.py
+/opt/xensource/sm/jutils.py
 /opt/xensource/sm/lcache.py
 /opt/xensource/sm/lock.py
 /opt/xensource/sm/lock_queue.py
@@ -616,6 +636,29 @@ then
 fi
 
 %changelog
+* Wed Dec 02 2026 Antoine Bartuccio <antoine.bartuccio@vates.tech> - 3.2.12-25.3.0.revert.1
+- VDI revert preview
+- Add new patches:
+    - 0194-fix-linstor-improve-ss-command-speed-184.patch
+    - 0195-feat-filesr-support-vdi_revert-on-FileSR.patch
+    - 0196-fix-remove-vdi_revert-command-uuid-workaround.patch
+    - 0197-fix-apply-review-comments-for-vdi_revert.patch
+    - 0198-fix-filesr-keep-CBT-chain-usable-after-vdi_revert.patch
+    - 0199-fix-cleanup-untag-relinking-on-leaves-moved-during-c.patch
+    - 0200-fix-tests-Broken-cbt-test.patch
+    - 0201-feat-lvmsr-support-vdi_revert-on-lvm.patch
+    - 0202-fix-adapt-snapshotof-test-with-_determineType-fix.patch
+    - 0203-fix-remove-tap_pause-usage.patch
+    - 0204-fix-lvmsr-keep-CBT-chain-usable-after-vdi_revert.patch
+    - 0205-refactor-share-vdi_revert-CBT-rollback-and-cbtlog-LV.patch
+    - 0206-refactor-create-a-context-manager-for-Lock-objects.patch
+    - 0207-fix-lvmsr-Can-t-determine-VDI-type-with-uninitialize.patch
+    - 0208-fix-lvmsr-fix-crash-due-to-race-condition-with-gc-an.patch
+    - 0209-fix-lvm-Double-check-for-RAW-format.patch
+    - 0210-feat-linstor-implement-vdi_revert.patch
+    - 0211-fix-remove-usage-of-tap_pause-context-manager.patch
+    - 0212-fix-linstor-review-comments-for-vdi_revert.patch
+
 * Fri Oct 16 2026 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.2.12-25.2
 - Add new patches:
   - 0190-doc-linstor-fix-wrong-comments-on-_call_local_method.patch

@@ -1,0 +1,39 @@
+From f5836357f1e6669ace3fb0b31c4912a57bb13db8 Mon Sep 17 00:00:00 2001
+From: Damien Thenot <damien.thenot@vates.tech>
+Date: Mon, 30 Nov 2026 16:26:04 +0100
+Subject: [PATCH] fix(EXTSR): ignore an existing EXT signature on lvcreate
+
+Creating a EXTSR on a disk with an existing signature, like a previous EXTSR on
+the disk, would fail with an error on 9.0:
+```
+SM[2496]: [2496][MainThread] ['lvcreate', '-n', '958a4ff2-6b05-385a-411d-c436d3336339', '-L', '102388', 'XSLocalEXT-958a4ff2-6b05-385a-411d-c436d3336339']
+SM[2496]: [2496][MainThread] FAILED in util.pread: (rc 5) stdout: '', stderr: 'WARNING: ext4 signature detected on /dev/XSLocalEXT-958a4ff2-6b05-385a-411d-c436d3336339/958a4ff2-6b05-385a-411d-c436d3336339 at offset 1080. Wipe it? [y/n]: [n]
+SM[2496]: [2496][MainThread]   Aborted wiping of ext4.
+SM[2496]: [2496][MainThread]   1 existing signature left on the device.
+SM[2496]: [2496][MainThread]   Failed to wipe signatures on logical volume XSLocalEXT-958a4ff2-6b05-385a-411d-c436d3336339/958a4ff2-6b05-385a-411d-c436d3336339.
+SM[2496]: [2496][MainThread]   Aborting. Failed to wipe start of new LV.
+SM[2496]: [2496][MainThread] '
+SM[2496]: [2496][MainThread] Raising exception [50, Logical Volume creation error [opterr=lv operation, error 5]]
+SM[2496]: [2496][MainThread] ***** generic exception: sr_create: EXCEPTION <class 'xs_errors.SROSError'>, Logical Volume creation error [opterr=lv operation, error 5]
+```
+It appear that `lvcreate` on 8.3 ignore the no at the `Wipe it` question and
+still proceed with the LV creation.  This make the same behaviour on 9.0.
+
+Signed-off-by: Damien Thenot <damien.thenot@vates.tech>
+---
+ drivers/EXTSR.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/EXTSR.py b/drivers/EXTSR.py
+index 15957455..93fd3b36 100755
+--- a/drivers/EXTSR.py
++++ b/drivers/EXTSR.py
+@@ -183,7 +183,7 @@ class EXTSR(FileSR.FileSR):
+ 
+         try:
+             numdevs = len(self.dconf['device'].split(','))
+-            cmd = ["lvcreate", "-n", sr_uuid]
++            cmd = ["lvcreate", "-W", "n", "-n", sr_uuid]
+             if numdevs > 1:
+                 lowest = -1
+                 for dev in self.dconf['device'].split(','):

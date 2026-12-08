@@ -1,6 +1,6 @@
-%global package_speccommit 41ccd13f900f767e8ff932ec53a7c8a67a6c8276
+%global package_speccommit d99ab730d856a847c5d996535f06265e2c2d0d97
 %global usver 3.2.12
-%global xsver 27
+%global xsver 28
 %global xsrel %{xsver}%{?xscount}%{?xshash}
 %global package_srccommit v3.2.12
 
@@ -64,6 +64,7 @@ Patch46: CA-413325_log_what_lvs_shows_on_failure
 Patch47: CA-427749_Improve_SM_cleanup
 Patch48: ca-431332_dont_fail_destroy_with_no_sysfs_delete
 Patch49: CA-432483_cover_relink_journal_and_lvhdohbasr_load
+Patch50: CA-432744_clear_stale_activating_key
 
 %define __python python3
 
@@ -355,6 +356,9 @@ then
 fi
 
 %changelog
+* Tue Oct 27 2026 Mark Syms <mark.syms@citrix.com> - 3.2.12-28
+- CA-432744: clear a stale activating key on writable activate
+
 * Mon Oct 19 2026 Mark Syms <mark.syms@citrix.com> - 3.2.12-27
 - Build fixes
 

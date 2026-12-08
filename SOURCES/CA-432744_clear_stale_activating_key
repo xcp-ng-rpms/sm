@@ -1,0 +1,218 @@
+CA-432744: clear a stale 'activating' key on writable activate
+
+An activate interrupted after setting the 'activating' sm_config key but
+before adding its host_* key leaves 'activating' behind with nothing to
+show the VDI is attached. reset_vdi() only runs when a host_* key is
+present, so the key is never cleared and every writable activate of the
+VDI fails with MAP_DUPLICATE_KEY until it is removed by hand.
+
+Retry while the key may still belong to an activate in progress, and
+clear it once it has persisted with no host_* key.
+
+Add the blktap_activate_add_tag fist point in that window so a system
+test can leave a VDI in this state the way an interrupted activate does.
+
+diff --git a/drivers/blktap2.py b/drivers/blktap2.py
+index b5e74f4..a9c05ae 100755
+--- a/drivers/blktap2.py
++++ b/drivers/blktap2.py
+@@ -1032,11 +1032,13 @@ class VDI(object):
+     LOCK_CACHE_SETUP = "cachesetup"
+ 
+     ATTACH_DETACH_RETRY_SECS = 120
++    STALE_ACTIVATING_RETRIES = 10
+ 
+     def __init__(self, uuid, target, driver_info):
+         self.target = self.TargetDriver(target, driver_info)
+         self._vdi_uuid = uuid
+         self._session = target.session
++        self._unattached_activating_seen = 0
+         self.xenstore_data = scsiutil.update_XS_SCSIdata(uuid, scsiutil.gen_synthetic_page_data(uuid))
+         self.__o_direct = None
+         self.__o_direct_reason = None
+@@ -1462,7 +1464,7 @@ class VDI(object):
+             util.logException("BLKTAP2:call_pluginhandler %s" % e)
+             return False
+ 
+-    def _add_tag(self, vdi_uuid, writable):
++    def _add_tag(self, sr_uuid, vdi_uuid, writable):
+         util.SMlog("Adding tag to: %s" % vdi_uuid)
+         attach_mode = "RO"
+         if writable:
+@@ -1491,7 +1493,11 @@ class VDI(object):
+             if e.details[0] == 'MAP_DUPLICATE_KEY' and not writable:
+                 # Someone else is activating - a retry might succeed
+                 return False
++            if e.details[0] == 'MAP_DUPLICATE_KEY' and \
++                    self._retry_unattached_activating(vdi_uuid, vdi_ref):
++                return False
+             raise
++        util.fistpoint.activate("blktap_activate_add_tag", sr_uuid)
+         host_key = "host_%s" % host_ref
+         assert host_key not in sm_config
+         self._session.xenapi.VDI.add_to_sm_config(vdi_ref, host_key,
+@@ -1507,6 +1513,23 @@ class VDI(object):
+         util.SMlog("Activate lock succeeded")
+         return True
+ 
++    def _retry_unattached_activating(self, vdi_uuid, vdi_ref):
++        """
++        An 'activating' key with no host_* key is either another activate
++        between its two sm_config updates, which clears within moments, or
++        left by an interrupted activate, which never clears on its own.
++        """
++        sm_config = self._session.xenapi.VDI.get_sm_config(vdi_ref)
++        if util.attached_as(sm_config):
++            return False
++        self._unattached_activating_seen += 1
++        if self._unattached_activating_seen >= self.STALE_ACTIVATING_RETRIES:
++            util.SMlog("Clearing stale activating key from %s" % vdi_uuid)
++            self._session.xenapi.VDI.remove_from_sm_config(
++                vdi_ref, 'activating')
++            self._unattached_activating_seen = 0
++        return True
++
+     def _check_tag(self, vdi_uuid):
+         vdi_ref = self._session.xenapi.VDI.get_by_uuid(vdi_uuid)
+         sm_config = self._session.xenapi.VDI.get_sm_config(vdi_ref)
+@@ -1630,7 +1653,7 @@ class VDI(object):
+         #util.SMlog("VDI.activate %s" % vdi_uuid)
+         refresh = False
+         if self.tap_wanted():
+-            if not self._add_tag(vdi_uuid, not options["rdonly"]):
++            if not self._add_tag(sr_uuid, vdi_uuid, not options["rdonly"]):
+                 return False
+             refresh = True
+ 
+diff --git a/drivers/util.py b/drivers/util.py
+index f7aa435..ed8e8f1 100755
+--- a/drivers/util.py
++++ b/drivers/util.py
+@@ -1377,6 +1377,7 @@ fistpoint = FistPoint(["LVHDRT_finding_a_suitable_pair",
+                         "xenrt_default_vdi_type_legacy",
+                         "blktap_activate_inject_failure",
+                         "blktap_activate_error_handling",
++                        "blktap_activate_add_tag",
+                         GCPAUSE_FISTPOINT,
+                         "cleanup_coalesceVHD_inject_failure",
+                         "cleanup_tracker_no_progress",
+diff --git a/tests/test_blktap2.py b/tests/test_blktap2.py
+index d69c02e..d2678fe 100644
+--- a/tests/test_blktap2.py
++++ b/tests/test_blktap2.py
+@@ -528,7 +528,8 @@ class TestVDI(unittest.TestCase):
+         """
+         mock_this_host.return_value = str(uuid.uuid4())
+ 
+-        self.mock_session.xenapi.VDI.get_sm_config.return_value = {}
++        self.mock_session.xenapi.VDI.get_sm_config.side_effect = [
++            {}, {'activating': 'True', 'host_href2': 'RO'}]
+         self.mock_session.xenapi.host.get_by_uuid.return_value = 'href1'
+         self.mock_session.xenapi.VDI.get_by_uuid.return_value = 'vref1'
+ 
+@@ -543,6 +544,105 @@ class TestVDI(unittest.TestCase):
+         self.assertEqual(46, srose.exception.errno)
+         self.assertIn( 'MAP_DUPLICATE_KEY', str(srose.exception))
+ 
++    @mock.patch('blktap2.time.sleep', autospec=True)
++    @mock.patch('blktap2.util.get_this_host', autospec=True)
++    @mock.patch('blktap2.VDI._attach', autospec=True)
++    @mock.patch('blktap2.VDI.PhyLink', autospec=True)
++    @mock.patch('blktap2.VDI.BackendLink', autospec=True)
++    @mock.patch('blktap2.VDI.NBDLink', autospec=True)
++    @mock.patch('blktap2.Tapdisk')
++    def test_activate_rw_unattached_activating_retry(
++            self, mock_tapdisk, mock_nbd_link, mock_backend,
++            mock_phy, mock_attach,
++            mock_this_host, mock_sleep):
++        """
++        An 'activating' key with no host key that clears before the stale
++        threshold is another activate in progress, so retry and leave it.
++        """
++        mock_this_host.return_value = str(uuid.uuid4())
++
++        self.mock_session.xenapi.VDI.get_sm_config.return_value = {}
++        self.mock_session.xenapi.host.get_by_uuid.return_value = 'href1'
++        self.mock_session.xenapi.VDI.get_by_uuid.return_value = 'vref1'
++
++        self.mock_session.xenapi.VDI.add_to_sm_config.side_effect = [
++            XenAPI.Failure(['MAP_DUPLICATE_KEY', 'VDI', 'sm_config',
++                            'vref1', 'activating']),
++            None,
++            None
++        ]
++
++        self.vdi.activate(self.sr_uuid, self.vdi_uuid, True, {})
++
++        self.mock_session.xenapi.VDI.add_to_sm_config.assert_has_calls(
++            [mock.call('vref1', 'activating', 'True'),
++             mock.call('vref1', 'activating', 'True'),
++             mock.call('vref1', 'host_href1', "RW")])
++        self.mock_session.xenapi.VDI.remove_from_sm_config.assert_called_once_with(
++            'vref1', 'activating')
++
++    @mock.patch('blktap2.time.sleep', autospec=True)
++    @mock.patch('blktap2.util.get_this_host', autospec=True)
++    @mock.patch('blktap2.VDI._attach', autospec=True)
++    @mock.patch('blktap2.VDI.PhyLink', autospec=True)
++    @mock.patch('blktap2.VDI.BackendLink', autospec=True)
++    @mock.patch('blktap2.VDI.NBDLink', autospec=True)
++    @mock.patch('blktap2.Tapdisk')
++    def test_activate_rw_stale_activating_cleared(
++            self, mock_tapdisk, mock_nbd_link, mock_backend,
++            mock_phy, mock_attach,
++            mock_this_host, mock_sleep):
++        """
++        An 'activating' key with no host key that persists past the stale
++        threshold was left by an interrupted activate, so clear it and
++        activate.
++        """
++        mock_this_host.return_value = str(uuid.uuid4())
++
++        self.mock_session.xenapi.VDI.get_sm_config.return_value = {}
++        self.mock_session.xenapi.host.get_by_uuid.return_value = 'href1'
++        self.mock_session.xenapi.VDI.get_by_uuid.return_value = 'vref1'
++
++        duplicate = XenAPI.Failure(['MAP_DUPLICATE_KEY', 'VDI', 'sm_config',
++                                    'vref1', 'activating'])
++        self.mock_session.xenapi.VDI.add_to_sm_config.side_effect = \
++            [duplicate] * blktap2.VDI.STALE_ACTIVATING_RETRIES + [None, None]
++
++        self.vdi.activate(self.sr_uuid, self.vdi_uuid, True, {})
++
++        self.mock_session.xenapi.VDI.add_to_sm_config.assert_called_with(
++            'vref1', 'host_href1', "RW")
++        self.assertEqual(
++            [mock.call('vref1', 'activating')] * 2,
++            self.mock_session.xenapi.VDI.remove_from_sm_config.call_args_list)
++
++    @mock.patch('blktap2.util.fistpoint.activate', autospec=True)
++    @mock.patch('blktap2.time.sleep', autospec=True)
++    @mock.patch('blktap2.util.get_this_host', autospec=True)
++    @mock.patch('blktap2.Tapdisk')
++    def test_activate_add_tag_fistpoint_leaves_activating(
++            self, mock_tapdisk, mock_this_host, mock_sleep, mock_fist):
++        """
++        The blktap_activate_add_tag fistpoint, in exit mode, leaves the VDI
++        with 'activating' and no host key, as an interrupted activate does.
++        """
++        mock_this_host.return_value = str(uuid.uuid4())
++
++        self.mock_session.xenapi.VDI.get_sm_config.return_value = {}
++        self.mock_session.xenapi.host.get_by_uuid.return_value = 'href1'
++        self.mock_session.xenapi.VDI.get_by_uuid.return_value = 'vref1'
++        mock_fist.side_effect = xs_errors.XenError(
++            'FistPoint', opterr='blktap_activate_add_tag')
++
++        with self.assertRaises(xs_errors.SROSError):
++            self.vdi.activate(self.sr_uuid, self.vdi_uuid, True, {})
++
++        mock_fist.assert_called_once_with(
++            'blktap_activate_add_tag', self.sr_uuid)
++        self.mock_session.xenapi.VDI.add_to_sm_config.assert_called_once_with(
++            'vref1', 'activating', 'True')
++        self.mock_session.xenapi.VDI.remove_from_sm_config.assert_not_called()
++
+     def test_setup_cache_not_allowed(self):
+         params = {'vdi_allow_caching': 'false'}
+ 

@@ -1,4 +1,4 @@
-From 0a4cc88d3b64777772ba8290dcd219f7e0abc1e2 Mon Sep 17 00:00:00 2001
+From 6b1b469c6901826156906a1123462c7281488b35 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Tue, 1 Sep 2026 13:43:14 +0200
 Subject: [PATCH] fix(linstor): handle RAW type in compute_volume_size (#158)

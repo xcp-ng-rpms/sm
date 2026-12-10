@@ -1,4 +1,4 @@
-From c51e6a47c52dfc4f65f9797074a63c7410efbada Mon Sep 17 00:00:00 2001
+From b58d2ee6bdb0e20b10b6c9c889b6f2c94e438284 Mon Sep 17 00:00:00 2001
 From: Antoine Bartuccio <antoine.bartuccio@vates.tech>
 Date: Fri, 14 Nov 2025 14:17:36 +0100
 Subject: [PATCH] fix(linstorvolumemanager): fix typo (#106)

@@ -1,4 +1,4 @@
-From 57cd64ea1fc83aa54af7f396a4aac8eb3c7ac273 Mon Sep 17 00:00:00 2001
+From 32c305329d1f0c8330301b3abfb978dc40e12e68 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Mon, 6 Oct 2025 14:37:32 +0200
 Subject: [PATCH] fix(qcow2): Use measure to compute overhead in qcow2

@@ -1,4 +1,4 @@
-From 2b519be79c9819f579cee532d848eb086322a8e2 Mon Sep 17 00:00:00 2001
+From fc2a5bb979c18146c0cb72a4aeb9b8d6f922c648 Mon Sep 17 00:00:00 2001
 From: Anthoine <anthoine.bourgeois@vates.tech>
 Date: Wed, 1 Jul 2026 17:10:25 +0200
 Subject: [PATCH] fix(cleanup): check earlier for chain attached on several
@@ -13,7 +13,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 22 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 27583d39..daf11a2e 100755
+index f6d9529a..7f1448e8 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -666,11 +666,20 @@ class VDI(object):
@@ -69,7 +69,7 @@ index 27583d39..daf11a2e 100755
  
              try:
                  if host_refs and vdi.cowutil.isCoalesceableOnRemote():
-@@ -2899,7 +2910,7 @@ class SR(object):
+@@ -2910,7 +2921,7 @@ class SR(object):
          self._prepareCoalesceLeaf(vdi)
          vdi.parent._setHidden(False)
          vdi.parent._increaseSizeVirt(vdi.sizeVirt, False)

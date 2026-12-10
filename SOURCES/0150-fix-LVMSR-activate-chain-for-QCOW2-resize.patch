@@ -1,4 +1,4 @@
-From 7b9acbfd90c16190a6fb032dfd43580dc74fa02a Mon Sep 17 00:00:00 2001
+From 20b30c2b8757318381e328a4b5eed1eaede1f0cd Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Thu, 23 Apr 2026 17:36:55 +0200
 Subject: [PATCH] fix(LVMSR): activate chain for QCOW2 resize

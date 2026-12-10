@@ -1,4 +1,4 @@
-From f11c758346cb7744789a43591073ad3f339554d7 Mon Sep 17 00:00:00 2001
+From 2585014fc0a12ddf54e299ac2756b39668045a0d Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Mon, 21 Sep 2026 11:37:19 +0200
 Subject: [PATCH] fix(qcow2util): handle abort in online coalesce (#167)

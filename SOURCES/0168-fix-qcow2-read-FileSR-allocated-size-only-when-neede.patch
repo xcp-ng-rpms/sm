@@ -1,4 +1,4 @@
-From 158b376bc721f9e790899d0c29f7c1352cc72a3e Mon Sep 17 00:00:00 2001
+From faaca502e834b0022a82360b89ceb5bf958ffff9 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Thu, 9 Jul 2026 18:52:02 +0200
 Subject: [PATCH] fix(qcow2): read FileSR allocated size only when needed

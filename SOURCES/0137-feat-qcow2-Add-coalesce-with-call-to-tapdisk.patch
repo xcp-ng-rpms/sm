@@ -1,4 +1,4 @@
-From fd530ea1a23e94cdea4166ff093e0298584f346e Mon Sep 17 00:00:00 2001
+From a985cc5bbf9c5383c46e0308dccb879c6630ae7d Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Fri, 14 Feb 2025 17:01:16 +0100
 Subject: [PATCH] feat(qcow2): Add coalesce with call to tapdisk
@@ -59,10 +59,10 @@ Signed-off-by: Damien Thenot <damien.thenot@vates.tech>
  drivers/qcow2util.py   | 125 +++++++++++++++--------
  drivers/util.py        |  29 ++++++
  drivers/vhdutil.py     |  12 +++
- tests/test_blktap2.py  |  21 ++--
+ tests/test_blktap2.py  |  27 +++--
  tests/test_cleanup.py  |  12 ++-
  tests/test_on_slave.py |   2 +-
- 13 files changed, 570 insertions(+), 82 deletions(-)
+ 13 files changed, 574 insertions(+), 84 deletions(-)
 
 diff --git a/drivers/FileSR.py b/drivers/FileSR.py
 index d10763d6..5d43399e 100755
@@ -106,7 +106,7 @@ index 078ca6f2..e23edaad 100755
          """Create this repository.
          This operation may delete existing data.
 diff --git a/drivers/blktap2.py b/drivers/blktap2.py
-index d3216a50..b4b29a00 100755
+index b6f10e47..7c412575 100755
 --- a/drivers/blktap2.py
 +++ b/drivers/blktap2.py
 @@ -18,7 +18,7 @@
@@ -162,7 +162,7 @@ index d3216a50..b4b29a00 100755
  
  class TapdiskExists(Exception):
      """Tapdisk already running."""
-@@ -1677,6 +1700,90 @@ class VDI(object):
+@@ -1700,6 +1723,90 @@ class VDI(object):
              time.sleep(1)
          raise util.SMException("VDI %s locked" % vdi_uuid)
  
@@ -253,7 +253,7 @@ index d3216a50..b4b29a00 100755
      @locking("VDIUnavailable")
      def _activate_locked(self, sr_uuid, vdi_uuid, options):
          """Wraps target.activate and adds a tapdisk"""
-@@ -1710,6 +1817,9 @@ class VDI(object):
+@@ -1733,6 +1840,9 @@ class VDI(object):
  
              vdi_type = self.target.get_vdi_type()
  
@@ -264,7 +264,7 @@ index d3216a50..b4b29a00 100755
              # tap-ctl open
              # Needed to avoid race with lvchange -p which is
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index aedd8059..557e8144 100755
+index 3108e9ae..673e5dd3 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -106,6 +106,8 @@ SIGTERM = False
@@ -592,7 +592,7 @@ index aedd8059..557e8144 100755
  
              util.fistpoint.activate("LVHDRT_before_create_relink_journal", self.uuid)
  
-@@ -2402,15 +2579,15 @@ class SR(object):
+@@ -2402,7 +2579,7 @@ class SR(object):
  
          self.lock()
          try:
@@ -600,7 +600,8 @@ index aedd8059..557e8144 100755
 +            vdi.parent._tagChildrenForRelink(list_not_to_relink)
              self.scan()
              vdi._relinkSkip()
-         finally:
+         except AbortException:
+@@ -2420,8 +2597,8 @@ class SR(object):
              self.unlock()
              # Reload the children to leave things consistent
              vdi.parent._reloadChildren(vdi)
@@ -610,7 +611,7 @@ index aedd8059..557e8144 100755
          self.deleteVDI(vdi)
  
      class CoalesceTracker:
-@@ -2652,7 +2829,7 @@ class SR(object):
+@@ -2663,7 +2840,7 @@ class SR(object):
              return False
          return True
  
@@ -619,7 +620,7 @@ index aedd8059..557e8144 100755
          util.fistpoint.activate("LVHDRT_coaleaf_delay_3", self.uuid)
          self.lock()
          try:
-@@ -2669,6 +2846,7 @@ class SR(object):
+@@ -2680,6 +2857,7 @@ class SR(object):
              try:
                  try:
                      # "vdi" object will no longer be valid after this call
@@ -627,7 +628,7 @@ index aedd8059..557e8144 100755
                      self._doCoalesceLeaf(vdi)
                  except:
                      Util.logException("_doCoalesceLeaf")
-@@ -2678,6 +2856,7 @@ class SR(object):
+@@ -2689,6 +2867,7 @@ class SR(object):
                  vdi = self.getVDI(uuid)
                  if vdi:
                      vdi.ensureUnpaused()
@@ -635,7 +636,7 @@ index aedd8059..557e8144 100755
                  vdiOld = self.getVDI(self.TMP_RENAME_PREFIX + uuid)
                  if vdiOld:
                      util.fistpoint.activate("LVHDRT_coaleaf_before_delete", self.uuid)
-@@ -2689,7 +2868,7 @@ class SR(object):
+@@ -2700,7 +2879,7 @@ class SR(object):
              self.logFilter.logState()
          return True
  
@@ -644,7 +645,7 @@ index aedd8059..557e8144 100755
          """Actual coalescing of a leaf VDI onto parent. Must be called in an
          offline/atomic context"""
          self.journaler.create(VDI.JRN_LEAF, vdi.uuid, vdi.parent.uuid)
-@@ -3737,8 +3916,7 @@ def _gc_init_file(sr_uuid):
+@@ -3748,8 +3927,7 @@ def _gc_init_file(sr_uuid):
  
  def _create_init_file(sr_uuid):
      util.makedirs(os.path.join(NON_PERSISTENT_DIR, str(sr_uuid)))
@@ -1020,7 +1021,7 @@ index 9ef5b3fe..2c5e8c7a 100755
 +        return True
 \ No newline at end of file
 diff --git a/drivers/util.py b/drivers/util.py
-index dcf93f7f..b794b3e0 100755
+index 98d91125..a4489411 100755
 --- a/drivers/util.py
 +++ b/drivers/util.py
 @@ -170,6 +170,19 @@ def SMlog(message, ident="SM", priority=LOG_INFO):
@@ -1090,7 +1091,7 @@ index 190d0684..f55f3098 100755
      def _convertBlockSizeToBytes(size: int):
          # Assume we have standard 2MB allocation blocks
 diff --git a/tests/test_blktap2.py b/tests/test_blktap2.py
-index e22fad50..660ed7cc 100644
+index c80df372..bc26544a 100644
 --- a/tests/test_blktap2.py
 +++ b/tests/test_blktap2.py
 @@ -333,7 +333,8 @@ class TestVDI(unittest.TestCase):
@@ -1169,8 +1170,30 @@ index e22fad50..660ed7cc 100644
              mock_attach, mock_this_host, mock_sleep):
          """
          If we're activating for read-write access, with someone else (let's
+@@ -542,8 +549,9 @@ class TestVDI(unittest.TestCase):
+     @mock.patch('blktap2.VDI.BackendLink', autospec=True)
+     @mock.patch('blktap2.VDI.NBDLink', autospec=True)
+     @mock.patch('blktap2.Tapdisk')
++    @mock.patch('blktap2.VDI._check_journal_coalesce_chain', autospec=True)
+     def test_activate_rw_unattached_activating_retry(
+-            self, mock_tapdisk, mock_nbd_link, mock_backend,
++            self, mock_checkjournalcoalesce, mock_tapdisk, mock_nbd_link, mock_backend,
+             mock_phy, mock_attach,
+             mock_this_host, mock_sleep):
+         """
+@@ -579,8 +587,9 @@ class TestVDI(unittest.TestCase):
+     @mock.patch('blktap2.VDI.BackendLink', autospec=True)
+     @mock.patch('blktap2.VDI.NBDLink', autospec=True)
+     @mock.patch('blktap2.Tapdisk')
++    @mock.patch('blktap2.VDI._check_journal_coalesce_chain', autospec=True)
+     def test_activate_rw_stale_activating_cleared(
+-            self, mock_tapdisk, mock_nbd_link, mock_backend,
++            self, mock_checkjournalcoalesce, mock_tapdisk, mock_nbd_link, mock_backend,
+             mock_phy, mock_attach,
+             mock_this_host, mock_sleep):
+         """
 diff --git a/tests/test_cleanup.py b/tests/test_cleanup.py
-index 717128f3..8d3e84ff 100644
+index 81c4970e..e225cc1d 100644
 --- a/tests/test_cleanup.py
 +++ b/tests/test_cleanup.py
 @@ -1514,8 +1514,9 @@ class TestSR(unittest.TestCase):

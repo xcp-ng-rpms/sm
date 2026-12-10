@@ -1,4 +1,4 @@
-From 9014f99553170f329fc35acb1772956f65244035 Mon Sep 17 00:00:00 2001
+From 8e0366cddb40681613a5876a3aebfb4e02b0b350 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Fri, 16 Jan 2026 15:47:27 +0100
 Subject: [PATCH] Fix vdi_type and image_format for udevSR

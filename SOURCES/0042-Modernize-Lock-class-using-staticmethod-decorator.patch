@@ -1,4 +1,4 @@
-From b360381f3085e57a6b43732eaeadfe567ccdad6a Mon Sep 17 00:00:00 2001
+From a856fc43a220c3bb0865f29f4f870931c407e770 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Tue, 15 Oct 2024 15:15:02 +0200
 Subject: [PATCH] Modernize Lock class using `staticmethod` decorator

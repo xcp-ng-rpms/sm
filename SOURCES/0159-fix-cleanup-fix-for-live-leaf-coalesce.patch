@@ -1,4 +1,4 @@
-From 49602d2bf5765b59099976d8e236ec890792c43a Mon Sep 17 00:00:00 2001
+From 594112a83adb677f307925df49660b6f8ab47ce6 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Thu, 28 May 2026 16:15:22 +0200
 Subject: [PATCH] fix(cleanup): fix for live leaf coalesce
@@ -26,10 +26,10 @@ Signed-off-by: Damien Thenot <damien.thenot@vates.tech>
  1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index d529e601..ea8903ff 100755
+index aa56d375..f6e56f93 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
-@@ -2905,6 +2905,10 @@ class SR(object):
+@@ -2916,6 +2916,10 @@ class SR(object):
              _, host_ref = next(iter(host_refs.items()))
              vdi._coalesceCowImageOnHost(host_ref, vdi) # vdi is the leaf for the online coalesce
              util.fistpoint.activate("LVHDRT_coaleaf_after_coalesce", self.uuid)
@@ -40,7 +40,7 @@ index d529e601..ea8903ff 100755
          else:
              vdi.validate(True)
              vdi.parent.validate(True)
-@@ -2918,9 +2922,6 @@ class SR(object):
+@@ -2929,9 +2933,6 @@ class SR(object):
              vdi.parent.validate(True)
              #vdi._verifyContents(timeout / 2)
  

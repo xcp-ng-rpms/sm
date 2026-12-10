@@ -1,4 +1,4 @@
-From 37b02919633c2928e6e47e34d80e8866bb1c0b2b Mon Sep 17 00:00:00 2001
+From de6b21e182c6e88949a84a128d03f380779e0e9b Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Mon, 31 Aug 2026 14:29:34 +0200
 Subject: [PATCH] fix(linstor): explicitly notifies a missing res def (#157)

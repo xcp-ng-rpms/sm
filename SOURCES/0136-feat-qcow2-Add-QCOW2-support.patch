@@ -1,4 +1,4 @@
-From c11dd6d3aae8ba247f86629aa0072ac603493951 Mon Sep 17 00:00:00 2001
+From 4d9ae16109d3d1b5f7b2f85f590d47672d7adf79 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Sun, 15 Mar 2026 17:08:51 +0100
 Subject: [PATCH] feat(qcow2): Add QCOW2 support
@@ -1012,7 +1012,7 @@ index 80b9e1a9..9ef5b3fe 100755
 -        return
 +        pass
 diff --git a/drivers/util.py b/drivers/util.py
-index 399747a1..dcf93f7f 100755
+index 9f98150c..98d91125 100755
 --- a/drivers/util.py
 +++ b/drivers/util.py
 @@ -44,6 +44,7 @@ import copy
@@ -1023,7 +1023,7 @@ index 399747a1..dcf93f7f 100755
  
  NO_LOGGING_STAMPFILE = '/etc/xensource/no_sm_log'
  
-@@ -2106,6 +2107,22 @@ def check_pid_exists(pid):
+@@ -2107,6 +2108,22 @@ def check_pid_exists(pid):
          return True
  
  

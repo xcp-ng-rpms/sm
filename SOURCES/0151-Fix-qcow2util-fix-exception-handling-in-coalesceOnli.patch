@@ -1,4 +1,4 @@
-From 224380ba2a44a0113b4e9790c2e1c5ffc89811d6 Mon Sep 17 00:00:00 2001
+From 833182c939f1ce1f5cc0739aec6e108c64adc282 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Tue, 28 Apr 2026 18:08:39 +0200
 Subject: [PATCH] Fix(qcow2util): fix exception handling in coalesceOnline

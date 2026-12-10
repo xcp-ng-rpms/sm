@@ -1,4 +1,4 @@
-From 0f81ef72f722e70432e5e709524dd05c5df31a75 Mon Sep 17 00:00:00 2001
+From f46cd64d3770b8ab82bab5267dd5d43c440ec8cd Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Thu, 23 Jan 2025 16:26:39 +0100
 Subject: [PATCH] refactor(constants.py): move VG_LOCATION, VG_PREFIX and
@@ -160,7 +160,7 @@ index fbc596f9..51063e18 100755
                  return  # this is a redundant activation/deactivation call
  
 diff --git a/drivers/blktap2.py b/drivers/blktap2.py
-index b13d83b7..b02ee85a 100755
+index 4ea58c29..55712285 100755
 --- a/drivers/blktap2.py
 +++ b/drivers/blktap2.py
 @@ -42,6 +42,7 @@ import xs_errors
@@ -171,7 +171,7 @@ index b13d83b7..b02ee85a 100755
  from syslog import openlog, syslog
  from stat import *  # S_ISBLK(), ...
  from vditype import VdiType
-@@ -1717,7 +1718,7 @@ class VDI(object):
+@@ -1740,7 +1741,7 @@ class VDI(object):
              if hasattr(self.target.vdi.sr, 'DRIVER_TYPE') and \
                 self.target.vdi.sr.DRIVER_TYPE == 'lvhd' and \
                 VdiType.isCowImage(vdi_type):
@@ -181,7 +181,7 @@ index b13d83b7..b02ee85a 100755
  
              # When we attach a static VDI for HA, we cannot communicate with
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 1a804d53..3b2b44f2 100755
+index 4de647bf..0f58615f 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -53,6 +53,8 @@ from functools import reduce
@@ -220,7 +220,7 @@ index 1a804d53..3b2b44f2 100755
          VDI.delete(self)
  
      @override
-@@ -3074,8 +3076,8 @@ class LVMSR(SR):
+@@ -3085,8 +3087,8 @@ class LVMSR(SR):
  
      def __init__(self, uuid, xapi, createLock, force):
          SR.__init__(self, uuid, xapi, createLock, force)
@@ -231,7 +231,7 @@ index 1a804d53..3b2b44f2 100755
  
          sr_ref = self.xapi.session.xenapi.SR.get_by_uuid(self.uuid)
          other_conf = self.xapi.session.xenapi.SR.get_other_config(sr_ref)
-@@ -3201,7 +3203,7 @@ class LVMSR(SR):
+@@ -3212,7 +3214,7 @@ class LVMSR(SR):
          # this node is really the parent node) - minus 1 if it is online (since
          # non-leaf nodes increment their normal counts when they are online and
          # we are now a leaf, storing that 1 in the binary refcount).
@@ -240,7 +240,7 @@ index 1a804d53..3b2b44f2 100755
          cCnt, cBcnt = RefCounter.check(vdi.uuid, ns)
          pCnt, pBcnt = RefCounter.check(vdi.parent.uuid, ns)
          pCnt = pCnt - cBcnt
-@@ -3267,7 +3269,7 @@ class LVMSR(SR):
+@@ -3278,7 +3280,7 @@ class LVMSR(SR):
              # refcount (best effort - assume that it had succeeded if the
              # second rename succeeded; if not, this adjustment will be wrong,
              # leading to a non-deactivation of the LV)
@@ -249,7 +249,7 @@ index 1a804d53..3b2b44f2 100755
              cCnt, cBcnt = RefCounter.check(child.uuid, ns)
              pCnt, pBcnt = RefCounter.check(parent.uuid, ns)
              pCnt = pCnt + cBcnt
-@@ -3314,7 +3316,7 @@ class LVMSR(SR):
+@@ -3325,7 +3327,7 @@ class LVMSR(SR):
                  "lvName1": vdi.fileName,
                  "action2": "cleanupLockAndRefcount",
                  "uuid2": vdi.uuid,
@@ -258,7 +258,7 @@ index 1a804d53..3b2b44f2 100755
          onlineHosts = self.xapi.getOnlineHosts()
          abortFlag = IPCFlag(self.uuid)
          for pbdRecord in self.xapi.getAttachedPBDs():
-@@ -3372,7 +3374,7 @@ class LVMSR(SR):
+@@ -3383,7 +3385,7 @@ class LVMSR(SR):
                  "lvName2": vdi.fileName,
                  "action3": "cleanupLockAndRefcount",
                  "uuid3": origParentUuid,
@@ -267,7 +267,7 @@ index 1a804d53..3b2b44f2 100755
          for slave in slaves:
              Util.log("Updating %s to %s on slave %s" % \
                      (oldNameLV, vdi.fileName,
-@@ -4182,7 +4184,7 @@ def debug(sr_uuid, cmd, vdi_uuid):
+@@ -4193,7 +4195,7 @@ def debug(sr_uuid, cmd, vdi_uuid):
          vdi._activate()
          print("VDI file: %s" % vdi.path)
      if cmd == "deactivate":

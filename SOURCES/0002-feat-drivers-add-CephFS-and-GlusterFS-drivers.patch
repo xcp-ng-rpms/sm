@@ -1,4 +1,4 @@
-From 744503b6912c63db218d187ef6aca8d011b64fe0 Mon Sep 17 00:00:00 2001
+From 3bbabf1fe98cca75c44d6ca34f5dd22dad8bbda5 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Mon, 20 Jul 2020 16:26:42 +0200
 Subject: [PATCH] feat(drivers): add CephFS and GlusterFS drivers
@@ -621,10 +621,10 @@ index 00000000..72c482ae
 +else:
 +    SR.registerSR(GlusterFSSR)
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index d95ddddf..6806f8a1 100755
+index ec170b74..5e45f0b7 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
-@@ -3021,7 +3021,9 @@ def normalizeType(type):
+@@ -3032,7 +3032,9 @@ def normalizeType(type):
      if type in ["lvm", "lvmoiscsi", "lvmohba", "lvmofcoe"]:
          # temporary while LVHD is symlinked as LVM
          type = SR.TYPE_LVHD

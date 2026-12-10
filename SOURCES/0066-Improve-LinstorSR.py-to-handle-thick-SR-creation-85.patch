@@ -1,4 +1,4 @@
-From 0b8a5812ec9f9936fbd12b3a3b50d393df916128 Mon Sep 17 00:00:00 2001
+From 1edcc86eed8b797de017c201f4cda86fb676c51f Mon Sep 17 00:00:00 2001
 From: Rushikesh Jadhav <rushikesh7@gmail.com>
 Date: Wed, 25 Jun 2025 15:01:05 +0530
 Subject: [PATCH] Improve LinstorSR.py to handle `thick` SR creation (#85)
@@ -27,7 +27,7 @@ index 2ecb0e38..dbfda35e 100755
              raise xs_errors.XenError(
                  'LinstorSRCreate',
 diff --git a/drivers/util.py b/drivers/util.py
-index 4114013d..65b95ce3 100755
+index aedbf212..d5ed0f99 100755
 --- a/drivers/util.py
 +++ b/drivers/util.py
 @@ -778,6 +778,11 @@ def get_slaves_attached_on(session, vdi_uuids):

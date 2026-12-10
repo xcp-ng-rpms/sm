@@ -1,4 +1,4 @@
-From 2722a954466578030fbe539c22da04ac661c425c Mon Sep 17 00:00:00 2001
+From fc1f07c6a8dfd61712194d4f308b5175cdd98d4f Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Mon, 13 Jan 2025 18:18:50 +0100
 Subject: [PATCH] Remove dead code in VDI.py (VDIMetadataSize class)

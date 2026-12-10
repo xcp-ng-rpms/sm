@@ -1,4 +1,4 @@
-From feeb0be6c41613a6a5c64923e12a799edd0893ce Mon Sep 17 00:00:00 2001
+From f6e0f066d08aeee2a9fac1741c92c91e9876093b Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Wed, 18 May 2022 17:28:09 +0200
 Subject: [PATCH] MooseFS SR uses now UUID subdirs for each SR

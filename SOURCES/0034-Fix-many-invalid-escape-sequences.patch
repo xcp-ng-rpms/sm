@@ -1,4 +1,4 @@
-From a148238323202edf2d17ce8fee065c2fd4567fcf Mon Sep 17 00:00:00 2001
+From 8ebac04c4ba84ebe0cb63313edbff0f9cf0ab12f Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Fri, 11 Oct 2024 18:10:14 +0200
 Subject: [PATCH] Fix many invalid escape sequences

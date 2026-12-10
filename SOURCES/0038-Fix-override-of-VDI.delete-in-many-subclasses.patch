@@ -1,4 +1,4 @@
-From ce88890582bc43d26befdc968ae1e99aa1a475f9 Mon Sep 17 00:00:00 2001
+From 38da95765701754d04829a700c7022f288bd74d9 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Tue, 15 Oct 2024 17:12:57 +0200
 Subject: [PATCH] Fix override of VDI.delete in many subclasses

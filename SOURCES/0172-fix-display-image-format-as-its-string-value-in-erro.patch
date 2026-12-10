@@ -1,4 +1,4 @@
-From c7d1bd9225fc4fe4360bc5d6fd94b48049170274 Mon Sep 17 00:00:00 2001
+From 162f586c80111e97aa16e2c95ee8221139350dea Mon Sep 17 00:00:00 2001
 From: Mathieu Labourier <mathieu.labourier@vates.tech>
 Date: Mon, 10 Aug 2026 11:24:44 +0200
 Subject: [PATCH] fix: display image format as its string value in error

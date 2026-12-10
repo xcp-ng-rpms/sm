@@ -1,4 +1,4 @@
-From e7f908c7470271994d2c5ae85c9ebe7bb3f9e78a Mon Sep 17 00:00:00 2001
+From 9cba9597f3e655974e271f410f0656c056354440 Mon Sep 17 00:00:00 2001
 From: Ythogtha <yth@ythogtha.org>
 Date: Wed, 16 Sep 2026 17:38:18 +0200
 Subject: [PATCH] fix(sm): robustify XAPI session usage (#129)
@@ -75,7 +75,7 @@ index 9529b719..4b81e532 100755
              arguments = [
                  'nbd-http-server',
 diff --git a/drivers/blktap2.py b/drivers/blktap2.py
-index e904b6bb..8bd262bf 100755
+index 0ae19969..3053a41f 100755
 --- a/drivers/blktap2.py
 +++ b/drivers/blktap2.py
 @@ -919,17 +919,18 @@ class Tapdisk(object):
@@ -111,7 +111,7 @@ index e904b6bb..8bd262bf 100755
  
          return False
  
-@@ -1190,14 +1191,9 @@ class VDI(object):
+@@ -1192,14 +1193,9 @@ class VDI(object):
  
      @classmethod
      def from_cli(cls, uuid):
@@ -130,7 +130,7 @@ index e904b6bb..8bd262bf 100755
  
      @staticmethod
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 4aee0ccf..0860e0ef 100755
+index 3e877d1d..02476b9b 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -299,18 +299,12 @@ class XAPI:
@@ -224,7 +224,7 @@ index 4aee0ccf..0860e0ef 100755
  
      def clear_no_space_msg(self, vdi):
          msg_id = None
-@@ -3940,16 +3933,12 @@ class LinstorSR(SR):
+@@ -3951,16 +3944,12 @@ class LinstorSR(SR):
                  if node_name == hostname:
                      continue
  
@@ -619,7 +619,7 @@ index 1146ae35..e7a73c1c 100755
  
  if __name__ == "__main__":
 diff --git a/drivers/util.py b/drivers/util.py
-index f575f3a3..1b6f3836 100755
+index d2d90b3d..97868d21 100755
 --- a/drivers/util.py
 +++ b/drivers/util.py
 @@ -19,6 +19,7 @@
@@ -757,7 +757,7 @@ index f575f3a3..1b6f3836 100755
      def activate(self, name, sruuid):
          if name in self.points:
 diff --git a/tests/test_cleanup.py b/tests/test_cleanup.py
-index 10ebbf83..d0bf7d69 100644
+index 825dbe67..fa2932f5 100644
 --- a/tests/test_cleanup.py
 +++ b/tests/test_cleanup.py
 @@ -85,7 +85,10 @@ class TestSR(unittest.TestCase):

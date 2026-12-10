@@ -1,4 +1,4 @@
-From 5dc9ba959ba5d2e187bae3190fd3e3c5b69524dc Mon Sep 17 00:00:00 2001
+From 77ae856b18b3a5a8ad2407136a25b621c4a77aff Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Fri, 26 Sep 2025 18:40:25 +0200
 Subject: [PATCH] fix(linstorvolumemanager): report unexpected DRBD device path

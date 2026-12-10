@@ -1,4 +1,4 @@
-From 495134dbb485afcd503e9959e64cc176c95bb12b Mon Sep 17 00:00:00 2001
+From 92a5d8f2bd299b9e7e72fe34fba0aacd16d95fb0 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Thu, 27 Nov 2025 20:55:18 +0100
 Subject: [PATCH] fix(linstor): don't raise if volume cannot be deleted

@@ -1,4 +1,4 @@
-From a3f1b13520eae5774129b56515eb8b571352fb30 Mon Sep 17 00:00:00 2001
+From 737495b600ce6ca913d0a25a175c7bbb1ac7c63f Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Thu, 7 May 2026 16:56:01 +0200
 Subject: [PATCH] fix(qcow2): online coalesce on LVMSR
@@ -19,7 +19,7 @@ Signed-off-by: Damien Thenot <damien.thenot@vates.tech>
  2 files changed, 32 insertions(+), 22 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 18413d10..d529e601 100755
+index 1ab0f129..aa56d375 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -842,9 +842,9 @@ class VDI(object):
@@ -90,7 +90,7 @@ index 18413d10..d529e601 100755
                      # If we use a host OpaqueRef to do a online coalesce, this vdi will not need to be relinked since it was done by tapdisk
                      # If we coalesce up the chain, we shouldn't need to do the relink at all, we only need to do the relink on the children if their direct parent was the one we were coalescing
                      for child in vdi.children:
-@@ -2900,7 +2902,8 @@ class SR(object):
+@@ -2911,7 +2913,8 @@ class SR(object):
          host_refs = self._hasLeavesAttachedOn(vdi) if coalesce_on_remote else None
          if host_refs:
              util.fistpoint.activate("LVHDRT_coaleaf_before_coalesce", self.uuid)

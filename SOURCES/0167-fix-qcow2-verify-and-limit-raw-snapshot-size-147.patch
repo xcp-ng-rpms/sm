@@ -1,4 +1,4 @@
-From 7a34b7692f12fb6cfff6de8b489df778ef66fb6c Mon Sep 17 00:00:00 2001
+From 08c69e1e5ddd87e055ce56606c82dfa997501377 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Thu, 9 Jul 2026 18:37:47 +0200
 Subject: [PATCH] fix(qcow2): verify and limit raw snapshot size (#147)

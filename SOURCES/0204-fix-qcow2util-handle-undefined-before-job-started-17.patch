@@ -1,4 +1,4 @@
-From 538c3e8b5e3130076bbf4e1cb1b19c287d53b11d Mon Sep 17 00:00:00 2001
+From f29007464cf09d46f6231daf66dd7ef2074a0f4a Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Mon, 9 Nov 2026 16:13:45 +0100
 Subject: [PATCH] fix(qcow2util): handle undefined before job started (#177)

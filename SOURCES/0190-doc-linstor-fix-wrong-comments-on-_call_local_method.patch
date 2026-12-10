@@ -1,4 +1,4 @@
-From c595dca82c0ca8a04ea77af7961d4fec94446c04 Mon Sep 17 00:00:00 2001
+From ee4751adc038257a90f20645f4cab9fffd7d5d8c Mon Sep 17 00:00:00 2001
 From: Ythogtha <yth@ythogtha.org>
 Date: Wed, 7 Oct 2026 16:41:27 +0200
 Subject: [PATCH] doc(linstor): fix wrong comments on _call_local_method (#180)

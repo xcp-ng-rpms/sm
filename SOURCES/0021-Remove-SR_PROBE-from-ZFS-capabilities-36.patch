@@ -1,4 +1,4 @@
-From ea1b3316b00b1ea440c43d9732a44a75f3199d63 Mon Sep 17 00:00:00 2001
+From 7dcc8ff60caaa288552086f761a0bd0aad27f693 Mon Sep 17 00:00:00 2001
 From: BenjiReis <benjamin.reis@vates.fr>
 Date: Fri, 4 Aug 2023 12:10:37 +0200
 Subject: [PATCH] Remove `SR_PROBE` from ZFS capabilities (#36)

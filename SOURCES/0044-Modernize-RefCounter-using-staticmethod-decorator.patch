@@ -1,4 +1,4 @@
-From 33327426ed1ae396eec90d579618c6c79b6ef2a0 Mon Sep 17 00:00:00 2001
+From 0487e4eb1fac8ba10af15e3c90732607ad990cd3 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Tue, 15 Oct 2024 15:38:33 +0200
 Subject: [PATCH] Modernize RefCounter using `staticmethod` decorator

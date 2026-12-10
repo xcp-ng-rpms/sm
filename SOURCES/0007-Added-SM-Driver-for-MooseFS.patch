@@ -1,4 +1,4 @@
-From 70411265f9ee7111a39591706d2e455115f373e1 Mon Sep 17 00:00:00 2001
+From 23ec6fd02ddf5057e06835aaee47a2b4d476a8c4 Mon Sep 17 00:00:00 2001
 From: Aleksander Wieliczko <aleksander.wieliczko@moosefs.pro>
 Date: Fri, 29 Jan 2021 15:21:23 +0100
 Subject: [PATCH] Added SM Driver for MooseFS
@@ -305,10 +305,10 @@ index 00000000..53485a0c
 +else:
 +    SR.registerSR(MooseFSSR)
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index deaf4d3c..1c91a174 100755
+index 2683c37f..1c4e5f31 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
-@@ -3379,7 +3379,7 @@ def normalizeType(type):
+@@ -3390,7 +3390,7 @@ def normalizeType(type):
          type = SR.TYPE_LVHD
      if type in [
          "ext", "nfs", "ocfsoiscsi", "ocfsohba", "smb", "cephfs", "glusterfs",

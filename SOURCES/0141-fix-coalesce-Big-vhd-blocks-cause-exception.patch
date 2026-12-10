@@ -1,4 +1,4 @@
-From d99832bee66c9121408ad5b82f007f447203e74f Mon Sep 17 00:00:00 2001
+From e587a5940566b82d4b421d9cdabd9e7079f537a0 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Mon, 25 Aug 2025 17:07:34 +0200
 Subject: [PATCH] fix(coalesce): Big vhd-blocks cause exception
@@ -24,7 +24,7 @@ Signed-off-by: Damien Thenot <damien.thenot@vates.tech>
  1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 557e8144..9a7e2c6f 100755
+index 673e5dd3..1ddd43fb 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -771,7 +771,15 @@ class VDI(object):

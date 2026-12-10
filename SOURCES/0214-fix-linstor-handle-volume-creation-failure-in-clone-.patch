@@ -1,0 +1,75 @@
+From 7fcb59ff72a10d2ec68ebf6161300e52c580bcc0 Mon Sep 17 00:00:00 2001
+From: Alexandre Sollier <alexandre.sollier@vates.tech>
+Date: Wed, 2 Sep 2026 14:52:18 +0200
+Subject: [PATCH] fix(linstor): handle volume creation failure in clone
+ rollback (#161)
+
+A clone rollback may be initiated because the new volume could not be
+physically created. This can be detected by checking the `not-exists`
+property of this volume.
+
+If this property tells us that the new volume doesn't actually exist,
+then we mark it for later deletion by the GC so that rolling back the
+UUID of the base VDI doesn't fail later on.
+
+Signed-off-by: Alexandre Sollier <alexandre.sollier@vates.tech>
+---
+ drivers/LinstorSR.py            | 12 ++++++++++++
+ drivers/linstorvolumemanager.py | 14 ++++++++++++++
+ 2 files changed, 26 insertions(+)
+
+diff --git a/drivers/LinstorSR.py b/drivers/LinstorSR.py
+index ed8d1b98..7749529c 100755
+--- a/drivers/LinstorSR.py
++++ b/drivers/LinstorSR.py
+@@ -1503,6 +1503,18 @@ class LinstorSR(SR.SR):
+                 # properly the base VDI below this line, so we must change the
+                 # UUID of this bad VDI before.
+                 self._linstor.mark_volume_for_deletion(vdi_uuid, force=True)
++        else:
++            not_exists_state = self._linstor.get_volume_not_exists_state(vdi_uuid)
++
++            if not_exists_state and not_exists_state != LinstorVolumeManager.STATE_EXISTS:
++                # At this point, some of the new volume properties were created,
++                # but volume creation was interrupted before the volume itself
++                # could be physically created.
++                # We mark this new volume for deletion so that the base VDI UUID
++                # can be restored back to its original value.
++                util.SMlog(f"VDI {vdi_uuid} was partially created, marking it for deletion")
++
++                self._linstor.mark_volume_for_deletion(vdi_uuid, force=True)
+ 
+         # Rename!
+         self._linstor.update_volume_uuid(base_uuid, vdi_uuid)
+diff --git a/drivers/linstorvolumemanager.py b/drivers/linstorvolumemanager.py
+index 771931ba..8f1c09a1 100755
+--- a/drivers/linstorvolumemanager.py
++++ b/drivers/linstorvolumemanager.py
+@@ -19,6 +19,7 @@ from sm_typing import (
+     Any,
+     Dict,
+     List,
++    Optional,
+     cast,
+     override,
+ )
+@@ -1413,6 +1414,19 @@ class LinstorVolumeManager(object):
+             current_metadata[key] = value
+         volume_properties[self.PROP_METADATA] = json.dumps(current_metadata)
+ 
++    def get_volume_not_exists_state(self, volume_uuid: str) -> Optional[str]:
++        """
++        Get the "not-exists" state of a volume.
++        :param volume_uuid: The target volume.
++        :return: The "not-exists" state.
++        """
++
++        # We do not ensure that the volume exists since it might not
++        # physically exist (for example, the volume creation failed), but it
++        # might still have had its "not-exists" property set.
++        volume_properties = self._get_volume_properties(volume_uuid)
++        return volume_properties.get(self.PROP_NOT_EXISTS)
++
+     def shallow_clone_volume(self, volume_uuid, clone_uuid, persistent=True):
+         """
+         Clone a volume. Do not copy the data, this method creates a new volume

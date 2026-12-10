@@ -1,4 +1,4 @@
-From d4a630c289f12d2afd91b1b2f9bb4a6d2235535b Mon Sep 17 00:00:00 2001
+From 51bd5db033a16ec7f3171d6d35cb2562b8f6cdac Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Tue, 19 Aug 2025 15:21:43 +0200
 Subject: [PATCH] feat(qcow2): Remove limitation on blocksize

@@ -1,4 +1,4 @@
-From 7b193d245c73e89e530e355b4614aa67fef00fae Mon Sep 17 00:00:00 2001
+From 34dc61dd361aa30dc201ac8aa4e718e442e5f900 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Mon, 15 Sep 2025 11:01:21 +0200
 Subject: [PATCH] fix(linstorvhdutil): don't log when get_hosts_attached_on()

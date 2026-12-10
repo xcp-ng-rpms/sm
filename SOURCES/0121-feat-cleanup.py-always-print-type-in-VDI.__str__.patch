@@ -1,4 +1,4 @@
-From a4e5545d61ffe906120c702e1a2a0577cf3f8c52 Mon Sep 17 00:00:00 2001
+From 911e7cf0894dc0e8755b05624c38f799564a9441 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Thu, 16 Jan 2025 16:29:51 +0100
 Subject: [PATCH] feat(cleanup.py): always print type in VDI.__str__
@@ -9,7 +9,7 @@ Signed-off-by: Damien Thenot <damien.thenot@vates.tech>
  1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 3b2b44f2..ca647a85 100755
+index 0f58615f..0c38b694 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -808,10 +808,7 @@ class VDI(object):

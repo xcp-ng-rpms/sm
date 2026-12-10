@@ -1,0 +1,77 @@
+From a47918178b347937dce753ba8e60cf9834ed1998 Mon Sep 17 00:00:00 2001
+From: Alexandre Sollier <github@kuruyia.net>
+Date: Wed, 9 Dec 2026 23:28:51 +0100
+Subject: [PATCH] fix(LVMSR): fix the error message of reset_leaf (#218)
+
+This fixes the formatting of the error string in `LVMSR.reset_leaf` that
+is used when the target VDI has no parent.
+
+Formatting of this string would fail since the `%` operator applied to
+the second string which did not have a `%s` format specifier. This led
+to a `SR_BACKEND_FAILURE_1200` error being raised instead of the actual
+error, which got lost.
+
+This is the equivalent of #205 for LVMSR.
+
+Signed-off-by: Alexandre Sollier <alexandre.sollier@vates.tech>
+---
+ drivers/LVMSR.py    |  3 +--
+ tests/test_LVMSR.py | 27 +++++++++++++++++++++++++++
+ 2 files changed, 28 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/LVMSR.py b/drivers/LVMSR.py
+index 784083b6..6e5cb7a9 100755
+--- a/drivers/LVMSR.py
++++ b/drivers/LVMSR.py
+@@ -1679,8 +1679,7 @@ class LVMVDI(VDI.VDI):
+ 
+         # safety check
+         if not self.cowutil.hasParent(self.path):
+-            raise util.SMException("ERROR: VDI %s has no parent, " + \
+-                    "will not reset contents" % self.uuid)
++            raise util.SMException(f"ERROR: VDI {self.uuid} has no parent, will not reset contents")
+ 
+         self.cowutil.killData(self.path)
+ 
+diff --git a/tests/test_LVMSR.py b/tests/test_LVMSR.py
+index 8c9698a6..a53389f6 100644
+--- a/tests/test_LVMSR.py
++++ b/tests/test_LVMSR.py
+@@ -12,6 +12,7 @@ import cowutil
+ import lvmcowutil
+ import LVMSR
+ import lvutil
++import util
+ import vhdutil
+ 
+ from vditype import VdiType
+@@ -992,3 +993,29 @@ class TestLVMVDI(unittest.TestCase, Stubs):
+         self.assertIsNotNone(snap)
+         xapi_session.xenapi.VDI.add_to_other_config.assert_called_once_with(
+             vdi_ref, cleanup.VDI.DB_LEAFCLSC, cleanup.VDI.LEAFCLSC_DISABLED)
++
++    @mock.patch('LVMSR.lock.Lock', autospec=True)
++    @mock.patch('SR.XenAPI')
++    def test_reset_leaf_no_parent(self, mock_xenapi, mock_lock):
++        # Arrange
++        xapi_session = mock_xenapi.xapi_local.return_value
++        xapi_session.xenapi.VDI.get_sm_config.return_value = {'vdi_type': VdiType.VHD}
++        self.mock_sr_util.SMException = util.SMException
++
++        sr = self.create_LVMSR()
++        sr.srcmd.params = {'vdi_ref': 'test ref'}
++
++        vdi_uuid = str(uuid.uuid4())
++        vdi = sr.vdi(vdi_uuid)
++        vdi.cowutil = mock.MagicMock()
++        vdi.cowutil.hasParent.return_value = False
++
++        # Act
++        with self.assertRaises(util.SMException) as context:
++            vdi.reset_leaf(sr.uuid, vdi_uuid)
++
++        # Assert
++        self.assertEqual(
++            str(context.exception),
++            f"ERROR: VDI {vdi_uuid} has no parent, will not reset contents")
++        vdi.cowutil.killData.assert_not_called()

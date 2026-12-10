@@ -1,4 +1,4 @@
-From 1dea6be2886517c2eaaf72985160dcd12d5970f3 Mon Sep 17 00:00:00 2001
+From 7200ba98277d87920a704e688007d28bb935d76a Mon Sep 17 00:00:00 2001
 From: Bartuccio Antoine <antoine.bartuccio@gmail.com>
 Date: Mon, 24 Nov 2025 17:15:47 +0100
 Subject: [PATCH] fix(linstorvolumemanager): prevent ops on version mismatch

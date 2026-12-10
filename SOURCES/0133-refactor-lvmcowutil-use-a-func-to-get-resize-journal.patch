@@ -1,4 +1,4 @@
-From 8b3dd7e3c87bd23b38758b091b6f1862f6325f48 Mon Sep 17 00:00:00 2001
+From 8cf841cee9debc35d8dbac205fbba731e79d05dd Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Sun, 19 Jul 2026 22:44:31 +0200
 Subject: [PATCH] refactor(lvmcowutil): use a func to get resize journal vol

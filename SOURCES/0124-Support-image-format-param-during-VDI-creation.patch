@@ -1,4 +1,4 @@
-From afc471628601c00d9b13092acd31f2645319db3f Mon Sep 17 00:00:00 2001
+From f719a6b887b77721b997d333148970b8cc6f636e Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Wed, 16 Apr 2025 11:21:01 +0200
 Subject: [PATCH] Support image-format param during VDI creation

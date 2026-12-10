@@ -1,4 +1,4 @@
-From 014d4e899d4f1e156fba07ef2882f2e96f358dd2 Mon Sep 17 00:00:00 2001
+From 7d98ffcb0fa190076aee3276293b2d5a71d96f6d Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Tue, 30 Jul 2024 15:31:23 +0200
 Subject: [PATCH] feat(LVHDSR): add a way to modify config of LVMs (#60)
@@ -61,10 +61,10 @@ index d763bcc1..11c300ff 100755
              self.testMode = self.other_conf[self.TEST_MODE_KEY]
              self._prepareTestMode()
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index b0a321e0..8e283b0f 100755
+index 0ae255ab..41fdd91d 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
-@@ -2968,7 +2968,12 @@ class LVHDSR(SR):
+@@ -2979,7 +2979,12 @@ class LVHDSR(SR):
          SR.__init__(self, uuid, xapi, createLock, force)
          self.vgName = "%s%s" % (lvhdutil.VG_PREFIX, self.uuid)
          self.path = os.path.join(lvhdutil.VG_LOCATION, self.vgName)

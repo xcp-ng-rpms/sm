@@ -1,4 +1,4 @@
-From 91b9c5fcf4008176569d21953ed903e7fec79eda Mon Sep 17 00:00:00 2001
+From a9626f7f3e14d4ef4ea8c0f6bf7e85138b32487c Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Tue, 1 Sep 2026 13:56:32 +0200
 Subject: [PATCH] fix(linstor): deal with missing group during SR creation

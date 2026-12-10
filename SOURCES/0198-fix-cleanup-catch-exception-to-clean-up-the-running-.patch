@@ -1,4 +1,4 @@
-From 7e8fe904860c3ec8949dbfb2bb16bab55ee8d262 Mon Sep 17 00:00:00 2001
+From 821f79b87b8429c57271ca21e0c460a89055f5be Mon Sep 17 00:00:00 2001
 From: Anthoine <anthoine.bourgeois@vates.tech>
 Date: Mon, 9 Nov 2026 14:57:31 +0100
 Subject: [PATCH] fix(cleanup): catch exception to clean up the running file
@@ -14,7 +14,7 @@ Signed-off-by: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
  1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index e0d376d4..743e02d6 100755
+index a743b80e..72562e25 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -2566,14 +2566,14 @@ class SR(object):

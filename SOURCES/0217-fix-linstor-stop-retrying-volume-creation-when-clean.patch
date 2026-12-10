@@ -1,0 +1,93 @@
+From 54c0e2c3b05e0b96d1e51c971a59217acb6c466e Mon Sep 17 00:00:00 2001
+From: Ronan Abhamon <ronan.abhamon@vates.tech>
+Date: Wed, 9 Dec 2026 15:45:15 +0100
+Subject: [PATCH] fix(linstor): stop retrying volume creation when cleanup
+ fails (#217)
+
+When a volume creation fails (e.g. DRBD metadata creation error) and the
+resource definition cannot be destroyed, the next attempts all fail with
+"it already exists".
+
+- `_create_volume`: stop retrying as soon as the cleanup of a failed
+  attempt fails, and raise the error of that attempt.
+- `_create_volume_with_properties`: a failed `_destroy_volume` no longer
+  replaces the original error. The volume properties (state "creating")
+  are kept for the clone rollback and the `_build_volumes` repair step.
+
+Signed-off-by: Ronan Abhamon <ronan.abhamon@vates.tech>
+---
+ drivers/linstorvolumemanager.py | 34 ++++++++++++++++++++++++++-------
+ 1 file changed, 27 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/linstorvolumemanager.py b/drivers/linstorvolumemanager.py
+index 8f1c09a1..538b3ddb 100755
+--- a/drivers/linstorvolumemanager.py
++++ b/drivers/linstorvolumemanager.py
+@@ -2486,16 +2486,21 @@ class LinstorVolumeManager(object):
+ 
+             self._configure_volume_peer_slots(self._linstor, volume_name)
+ 
++        fatal_error = None
++
+         def clean():
+             try:
+                 self._destroy_volume(volume_uuid, force=True, preserve_properties=True)
++                return True
+             except Exception as e:
+                 self._logger(
+                     'Unable to destroy volume {} after creation fail: {}'
+                     .format(volume_uuid, e)
+                 )
++                return False
+ 
+         def create():
++            nonlocal fatal_error
+             try:
+                 create_definition()
+                 if place_resources:
+@@ -2509,15 +2514,24 @@ class LinstorVolumeManager(object):
+                         volume_uuid,
+                         self._group_name
+                     )
+-            except LinstorVolumeManagerError as e:
+-                if e.code != LinstorVolumeManagerError.ERR_VOLUME_EXISTS:
+-                    clean()
+-                raise
+-            except Exception:
+-                clean()
++            except Exception as e:
++                if (
++                    isinstance(e, LinstorVolumeManagerError) and
++                    e.code == LinstorVolumeManagerError.ERR_VOLUME_EXISTS
++                ):
++                    raise
++
++                if not clean():
++                    # The resource definition is a leftover that we could not
++                    # destroy: retrying would only hit "already exists" and
++                    # hide this error.
++                    fatal_error = e
++                    return
+                 raise
+ 
+         util.retry(create, maxretry=5)
++        if fatal_error:
++            raise fatal_error
+ 
+     def _create_volume_with_properties(
+         self,
+@@ -2571,7 +2585,13 @@ class LinstorVolumeManager(object):
+             # It can only happen if the same volume uuid is used in the same
+             # call in another host.
+             if e.code != LinstorVolumeManagerError.ERR_VOLUME_EXISTS:
+-                self._destroy_volume(volume_uuid, force=True)
++                try:
++                    self._destroy_volume(volume_uuid, force=True)
++                except Exception as e_destroy:
++                    self._logger(
++                        'Unable to destroy volume {} with properties after creation fail: {}'
++                        .format(volume_uuid, e_destroy)
++                    )
+             raise
+ 
+     def _find_device_path(self, volume_uuid, volume_name):

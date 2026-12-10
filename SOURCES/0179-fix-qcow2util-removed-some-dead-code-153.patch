@@ -1,4 +1,4 @@
-From 2e4d03ed3f50cba730508f32b0b48c011a268041 Mon Sep 17 00:00:00 2001
+From b415f7486b947093ccabfe8c31f43920930ff901 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Wed, 2 Sep 2026 15:59:54 +0200
 Subject: [PATCH] fix(qcow2util): removed some dead code (#153)

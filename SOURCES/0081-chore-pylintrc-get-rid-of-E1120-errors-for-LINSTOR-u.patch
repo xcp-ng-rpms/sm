@@ -1,4 +1,4 @@
-From a43acf457375a898b172139429a693adab9d82e1 Mon Sep 17 00:00:00 2001
+From 7bf6ed6603ad526849ef2ff61f29f91ecad0b0de Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Mon, 17 Mar 2025 16:27:21 +0100
 Subject: [PATCH] chore(pylintrc): get rid of E1120 errors for LINSTOR using

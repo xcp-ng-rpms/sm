@@ -1,4 +1,4 @@
-From 13fe8f88be0ce4ef27bdaaf59d399a778c19e98f Mon Sep 17 00:00:00 2001
+From f986396cdd6f73e9da0a3c09e757cb5497dba0ed Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Wed, 16 Oct 2024 15:02:30 +0200
 Subject: [PATCH] Prevent wrong mypy error regarding `_linstor` member not set

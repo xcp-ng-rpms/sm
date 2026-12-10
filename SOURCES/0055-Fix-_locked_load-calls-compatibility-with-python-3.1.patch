@@ -1,4 +1,4 @@
-From dac1fe69392d3605c4fd1a35700b9c4f5b143083 Mon Sep 17 00:00:00 2001
+From aae8c6b161408e0ba7de4c9924984c49f5dff23a Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Fri, 11 Oct 2024 15:55:02 +0200
 Subject: [PATCH] Fix _locked_load calls compatibility with python 3.10
@@ -41,10 +41,10 @@ index acc6a44e..c302ea33 100755
  
      # --------------------------------------------------------------------------
 diff --git a/drivers/util.py b/drivers/util.py
-index 7ce4f835..4114013d 100755
+index 578719f7..aedbf212 100755
 --- a/drivers/util.py
 +++ b/drivers/util.py
-@@ -2128,3 +2128,11 @@ def strtobool(str):
+@@ -2129,3 +2129,11 @@ def strtobool(str):
  
  def find_executable(name):
      return shutil.which(name)

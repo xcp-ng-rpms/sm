@@ -1,4 +1,4 @@
-From b1cb49d355d68e6861d695db556f9e3ff7dfdbec Mon Sep 17 00:00:00 2001
+From e048a9ae1b17bd37f9729023f14d92fe1236c9fb Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Thu, 27 Nov 2025 20:44:54 +0100
 Subject: [PATCH] fix(linstor): handle deleted volumes during UUID update

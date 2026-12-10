@@ -1,4 +1,4 @@
-From c735879ad0bb4951a2be37a883add1b7a81cea75 Mon Sep 17 00:00:00 2001
+From b7c23de5e1d56e01ea33b591a8404d5432de532b Mon Sep 17 00:00:00 2001
 From: Bartuccio Antoine <antoine.bartuccio@gmail.com>
 Date: Mon, 20 Apr 2026 14:04:14 +0200
 Subject: [PATCH] fix(LVMSR): deactivate unused LVM snap base before deletion

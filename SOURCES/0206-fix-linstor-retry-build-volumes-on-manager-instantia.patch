@@ -1,4 +1,4 @@
-From 972956ba14ce9d032e9f55e8c78c802677febd00 Mon Sep 17 00:00:00 2001
+From 47ab0ca2351faa469292eb044b6cf45d86c38ede Mon Sep 17 00:00:00 2001
 From: Alexandre Sollier <github@kuruyia.net>
 Date: Fri, 13 Nov 2026 16:26:36 +0100
 Subject: [PATCH] fix(linstor): retry `build volumes` on manager instantiation

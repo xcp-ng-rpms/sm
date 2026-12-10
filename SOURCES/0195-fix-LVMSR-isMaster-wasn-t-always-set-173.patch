@@ -1,4 +1,4 @@
-From c3b24fdccf92ee4b35000f57fdc044ca5d780e36 Mon Sep 17 00:00:00 2001
+From 38e0517f85adf7e47854dfa06692b74cdb3ff790 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Thu, 5 Nov 2026 11:09:46 +0100
 Subject: [PATCH] fix(LVMSR): isMaster wasn't always set (#173)

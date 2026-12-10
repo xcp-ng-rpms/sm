@@ -1,4 +1,4 @@
-From 8e1836fc7ab43235b974adb9dec0df6545eede4d Mon Sep 17 00:00:00 2001
+From cd09a0fa2a9bae4c81ecc01af57734df50ab7be8 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Tue, 8 Jul 2025 18:12:40 +0200
 Subject: [PATCH] fix(LinstorSR): robustify DB umount call

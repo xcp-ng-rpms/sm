@@ -1,4 +1,4 @@
-From af485f5eca5323800fe9d2a522b254c945b97611 Mon Sep 17 00:00:00 2001
+From 890cd60d233e0285d3ec6a6761f638f921d571f0 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Tue, 15 Oct 2024 15:33:11 +0200
 Subject: [PATCH] Modernize GC using `staticmethod` decorator
@@ -9,7 +9,7 @@ Signed-off-by: Ronan Abhamon <ronan.abhamon@vates.fr>
  1 file changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 5eb79e09..5b325773 100755
+index 21a11600..2facf1f1 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -123,10 +123,11 @@ class Util:

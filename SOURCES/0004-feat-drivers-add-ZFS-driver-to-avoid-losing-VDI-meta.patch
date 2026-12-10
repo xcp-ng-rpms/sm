@@ -1,4 +1,4 @@
-From eebb6fb6567b1b7f8a6c15f7689e0124797e868a Mon Sep 17 00:00:00 2001
+From 0385118ad98c08b1890ea66c935445638f5a076c Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Wed, 12 Aug 2020 11:14:33 +0200
 Subject: [PATCH] feat(drivers): add ZFS driver to avoid losing VDI metadata
@@ -188,10 +188,10 @@ index 00000000..1b2f398f
 +else:
 +    SR.registerSR(ZFSSR)
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 28f53213..5d593850 100755
+index 24317cc7..9f15c3ae 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
-@@ -3023,7 +3023,7 @@ def normalizeType(type):
+@@ -3034,7 +3034,7 @@ def normalizeType(type):
          type = SR.TYPE_LVHD
      if type in [
          "ext", "nfs", "ocfsoiscsi", "ocfsohba", "smb", "cephfs", "glusterfs",

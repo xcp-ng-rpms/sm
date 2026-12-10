@@ -1,4 +1,4 @@
-From 462c7c11f683e71ac0439b120ee81d6efec9d61a Mon Sep 17 00:00:00 2001
+From e4a0ce35b4abc0a1a364ca1cd36d0bdd0af95862 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Wed, 25 Jun 2025 17:00:22 +0200
 Subject: [PATCH] feat(qcow2): Add qcow2helper

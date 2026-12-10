@@ -1,4 +1,4 @@
-From 1680f106bc5dd7a140b224d5415294af3fea6b18 Mon Sep 17 00:00:00 2001
+From 95b59736fca1eeb80c39af77ece16449addcada9 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Fri, 25 Sep 2026 20:52:14 +0200
 Subject: [PATCH] LVMSR: convert refvdi returned by get_snapshot_of to vdi_uuid

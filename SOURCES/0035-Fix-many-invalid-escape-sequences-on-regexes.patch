@@ -1,4 +1,4 @@
-From 06c367110fde504f75a6bf643b0b266829ffa4e1 Mon Sep 17 00:00:00 2001
+From 0228b03bfd1fd2c70d210c02c731955c29c3cc19 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Fri, 11 Oct 2024 18:21:07 +0200
 Subject: [PATCH] Fix many invalid escape sequences on regexes
@@ -11,7 +11,7 @@ Signed-off-by: Ronan Abhamon <ronan.abhamon@vates.fr>
  3 files changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/util.py b/drivers/util.py
-index c2749690..6addf9de 100755
+index 4a3c5744..e8487a0f 100755
 --- a/drivers/util.py
 +++ b/drivers/util.py
 @@ -1096,7 +1096,7 @@ def diskFromPartition(partition):

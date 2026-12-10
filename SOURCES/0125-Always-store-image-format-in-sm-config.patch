@@ -1,4 +1,4 @@
-From 9ada241ca266a70a503ad36d6c7299daaa9d0a24 Mon Sep 17 00:00:00 2001
+From e93cc6767ffe579209171c575bf6880804b3771f Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Tue, 22 Apr 2025 10:43:24 +0200
 Subject: [PATCH] Always store image-format in sm-config

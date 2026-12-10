@@ -1,4 +1,4 @@
-From 5481aaa20a4089c34a9f6d9bc09d4b255a09eadc Mon Sep 17 00:00:00 2001
+From 42ab48f7b00d0a7e94a3fa8c2ca29e3b25141f6a Mon Sep 17 00:00:00 2001
 From: Anthoine Bourgeois <anthoine.bourgeois@vates.tech>
 Date: Sat, 27 Sep 2025 00:08:29 +0200
 Subject: [PATCH] feat(qcow2_helper): support extended_l2 feature

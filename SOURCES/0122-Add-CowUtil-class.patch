@@ -1,4 +1,4 @@
-From c3305446ee080008d369d68c7f04c5e36e1ed835 Mon Sep 17 00:00:00 2001
+From 0383a5421f9e32b41f1a777fa2d5f17074aee457 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Sat, 14 Dec 2024 00:20:02 +0100
 Subject: [PATCH] Add `CowUtil` class
@@ -2292,7 +2292,7 @@ index ac413268..0a0d02f6 100755
  
  CAPABILITIES = ["SR_PROBE", "SR_UPDATE", "SR_SUPPORTS_LOCAL_CACHING", \
 diff --git a/drivers/blktap2.py b/drivers/blktap2.py
-index b02ee85a..9e6fe94d 100755
+index 55712285..8ef8d769 100755
 --- a/drivers/blktap2.py
 +++ b/drivers/blktap2.py
 @@ -48,11 +48,11 @@ from stat import *  # S_ISBLK(), ...
@@ -2309,7 +2309,7 @@ index b02ee85a..9e6fe94d 100755
  # For RRDD Plugin Registration
  from xmlrpc.client import ServerProxy, Transport
  from socket import socket, AF_UNIX, SOCK_STREAM
-@@ -1156,7 +1156,7 @@ class VDI(object):
+@@ -1158,7 +1158,7 @@ class VDI(object):
  
      VDI_PLUG_TYPE = {'phy': 'phy',  # for NETAPP
                        'raw': 'phy',
@@ -2318,7 +2318,7 @@ index b02ee85a..9e6fe94d 100755
                        'iso': 'tap',  # for ISOSR
                        'file': 'tap',
                        'vhd': 'tap'}
-@@ -1987,6 +1987,10 @@ class VDI(object):
+@@ -2010,6 +2010,10 @@ class VDI(object):
          SR.registerSR(EXTSR.EXTSR)
          local_sr = SR.SR.from_uuid(session, local_sr_uuid)
  
@@ -2329,7 +2329,7 @@ index b02ee85a..9e6fe94d 100755
          lock = Lock(self.LOCK_CACHE_SETUP, shared_target.uuid)
          lock.acquire()
  
-@@ -1997,14 +2001,14 @@ class VDI(object):
+@@ -2020,14 +2024,14 @@ class VDI(object):
                         read_cache_path)
          else:
              try:
@@ -2346,7 +2346,7 @@ index b02ee85a..9e6fe94d 100755
          local_leaf_path = "%s/%s.vhdcache" % \
                  (local_sr.path, self.target.vdi.uuid)
          if util.pathexists(local_leaf_path):
-@@ -2012,18 +2016,18 @@ class VDI(object):
+@@ -2035,18 +2039,18 @@ class VDI(object):
                         local_leaf_path)
              os.unlink(local_leaf_path)
          try:
@@ -2369,7 +2369,7 @@ index b02ee85a..9e6fe94d 100755
  
          prt_tapdisk = Tapdisk.find_by_path(read_cache_path)
          if not prt_tapdisk:
-@@ -2036,15 +2040,12 @@ class VDI(object):
+@@ -2059,15 +2063,12 @@ class VDI(object):
                  blktap.set_pool_name("lcache-parent-pool-%s" % blktap.minor)
                  # no need to change pool_size since each parent tapdisk is in
                  # its own pool
@@ -2387,7 +2387,7 @@ index b02ee85a..9e6fe94d 100755
  
          util.SMlog("Parent tapdisk: %s" % prt_tapdisk)
          leaf_tapdisk = Tapdisk.find_by_path(local_leaf_path)
-@@ -2059,9 +2060,7 @@ class VDI(object):
+@@ -2082,9 +2083,7 @@ class VDI(object):
              # Disable memory read caching
              child_options.pop("o_direct", None)
              try:
@@ -2412,7 +2412,7 @@ index 545f702e..87f6dba5 100644
  
  import util
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index ca647a85..2aa996ea 100755
+index 0c38b694..f5e2a9d6 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -15,10 +15,10 @@
@@ -3110,7 +3110,7 @@ index ca647a85..2aa996ea 100755
              # don't expect the rest of the process to take long
              self.journaler.create(vdi.JRN_COALESCE, vdi.uuid, "1")
              vdi._doCoalesce()
-@@ -2797,7 +2788,7 @@ class SR(object):
+@@ -2808,7 +2799,7 @@ class SR(object):
                  del self.vdis[uuid]
  
      def _handleInterruptedCoalesceLeaf(self) -> None:
@@ -3119,7 +3119,7 @@ index ca647a85..2aa996ea 100755
          inconsistent state. If the old-leaf VDI is still present, we revert the
          operation (in case the original error is persistent); otherwise we must
          finish the operation"""
-@@ -2843,15 +2834,20 @@ class FileSR(SR):
+@@ -2854,15 +2845,20 @@ class FileSR(SR):
      def scan(self, force=False) -> None:
          if not util.pathexists(self.path):
              raise util.SMException("directory %s not found!" % self.uuid)
@@ -3149,7 +3149,7 @@ index ca647a85..2aa996ea 100755
          rawList = [x for x in os.listdir(self.path) if x.endswith(VdiTypeExtension.RAW)]
          for rawName in rawList:
              uuid = FileVDI.extractUuid(rawName)
-@@ -2955,20 +2951,20 @@ class FileSR(SR):
+@@ -2966,20 +2962,20 @@ class FileSR(SR):
          return (len(name) == Util.UUID_LEN + len(self.CACHE_FILE_EXT)) and \
                  name.endswith(self.CACHE_FILE_EXT)
  
@@ -3177,7 +3177,7 @@ index ca647a85..2aa996ea 100755
          raise util.SMException("Scan error")
  
      @override
-@@ -3038,7 +3034,7 @@ class FileSR(SR):
+@@ -3049,7 +3045,7 @@ class FileSR(SR):
              child.rename(childUuid)
              Util.log("Updating the VDI record")
              child.setConfig(VDI.DB_VDI_PARENT, parentUuid)
@@ -3186,7 +3186,7 @@ index ca647a85..2aa996ea 100755
              util.fistpoint.activate("LVHDRT_coaleaf_undo_after_rename2", self.uuid)
  
          if child.isHidden():
-@@ -3151,7 +3147,7 @@ class LVMSR(SR):
+@@ -3162,7 +3158,7 @@ class LVMSR(SR):
          for i in range(SR.SCAN_RETRY_ATTEMPTS):
              error = False
              self.lvmCache.refresh()
@@ -3195,7 +3195,7 @@ index ca647a85..2aa996ea 100755
              for uuid, vdiInfo in vdis.items():
                  if vdiInfo.scanError:
                      error = True
-@@ -3216,20 +3212,27 @@ class LVMSR(SR):
+@@ -3227,20 +3223,27 @@ class LVMSR(SR):
  
      @override
      def _calcExtraSpaceNeeded(self, child, parent) -> int:
@@ -3232,7 +3232,7 @@ index ca647a85..2aa996ea 100755
                  self._undoInterruptedCoalesceLeaf(uuid, parentUuid)
              else:
                  self._finishInterruptedCoalesceLeaf(uuid, parentUuid)
-@@ -3260,7 +3263,7 @@ class LVMSR(SR):
+@@ -3271,7 +3274,7 @@ class LVMSR(SR):
              child.rename(childUuid)
              Util.log("Updating the VDI record")
              child.setConfig(VDI.DB_VDI_PARENT, parentUuid)
@@ -3241,7 +3241,7 @@ index ca647a85..2aa996ea 100755
              util.fistpoint.activate("LVHDRT_coaleaf_undo_after_rename2", self.uuid)
  
              # refcount (best effort - assume that it had succeeded if the
-@@ -3338,8 +3341,7 @@ class LVMSR(SR):
+@@ -3349,8 +3352,7 @@ class LVMSR(SR):
                      child)
              return
  
@@ -3251,7 +3251,7 @@ index ca647a85..2aa996ea 100755
          args = {"vgName": self.vgName,
                  "action1": "deactivateNoRefcount",
                  "lvName1": tmpName,
-@@ -3387,7 +3389,7 @@ class LVMSR(SR):
+@@ -3398,7 +3400,7 @@ class LVMSR(SR):
          if not slaves:
              util.SMlog("Update-on-resize: %s not attached on any slave" % vdi)
              return
@@ -3260,7 +3260,7 @@ index ca647a85..2aa996ea 100755
                  vdi.fileName, vdi.uuid, slaves)
  
  
-@@ -3402,6 +3404,16 @@ class LinstorSR(SR):
+@@ -3413,6 +3415,16 @@ class LinstorSR(SR):
  
          SR.__init__(self, uuid, xapi, createLock, force)
          self.path = LinstorVolumeManager.DEV_ROOT_PATH
@@ -3277,7 +3277,7 @@ index ca647a85..2aa996ea 100755
          self._reloadLinstor(journaler_only=True)
  
      @override
-@@ -3421,7 +3433,7 @@ class LinstorSR(SR):
+@@ -3432,7 +3444,7 @@ class LinstorSR(SR):
              vdi = self.getVDI(uuid)
              if not vdi:
                  self.logFilter.logNewVDI(uuid)
@@ -3286,7 +3286,7 @@ index ca647a85..2aa996ea 100755
                  self.vdis[uuid] = vdi
              if vdiInfo:
                  vdi.load(vdiInfo)
-@@ -3463,7 +3475,6 @@ class LinstorSR(SR):
+@@ -3474,7 +3486,6 @@ class LinstorSR(SR):
              repair=True,
              logger=util.SMlog
          )
@@ -3294,7 +3294,7 @@ index ca647a85..2aa996ea 100755
  
      def _scan(self, force):
          for i in range(SR.SCAN_RETRY_ATTEMPTS):
-@@ -3495,18 +3506,19 @@ class LinstorSR(SR):
+@@ -3506,18 +3517,19 @@ class LinstorSR(SR):
  
          def handle_fail(vdi_uuid, e):
              Util.log(f" [VDI {vdi_uuid}: failed to load VDI info]: {e}")
@@ -3316,7 +3316,7 @@ index ca647a85..2aa996ea 100755
                      # We must remove this VDI now without adding it in the VDI list.
                      # Otherwise `Relinking` calls and other actions can be launched on it.
                      # We don't want that...
-@@ -3533,19 +3545,22 @@ class LinstorSR(SR):
+@@ -3544,19 +3556,22 @@ class LinstorSR(SR):
              except Exception as e:
                  all_vdi_info[vdi_uuid] = handle_fail(vdi_uuid, e)
  
@@ -3345,7 +3345,7 @@ index ca647a85..2aa996ea 100755
  
          return all_vdi_info
  
-@@ -3564,7 +3579,9 @@ class LinstorSR(SR):
+@@ -3575,7 +3590,9 @@ class LinstorSR(SR):
  
      @override
      def _calcExtraSpaceNeeded(self, child, parent) -> int:
@@ -3356,7 +3356,7 @@ index ca647a85..2aa996ea 100755
  
      def _hasValidDevicePath(self, uuid):
          try:
-@@ -3626,7 +3643,7 @@ class LinstorSR(SR):
+@@ -3637,7 +3654,7 @@ class LinstorSR(SR):
              child.rename(childUuid)
              Util.log('Updating the VDI record')
              child.setConfig(VDI.DB_VDI_PARENT, parentUuid)
@@ -3365,7 +3365,7 @@ index ca647a85..2aa996ea 100755
  
          # TODO: Maybe deflate here.
  
-@@ -3921,7 +3938,7 @@ class LockActive:
+@@ -3932,7 +3949,7 @@ class LockActive:
  
  
  def usage():
@@ -3374,7 +3374,7 @@ index ca647a85..2aa996ea 100755
  
  Parameters:
      -u --uuid UUID   SR UUID
-@@ -3937,8 +3954,8 @@ Parameters:
+@@ -3948,8 +3965,8 @@ Parameters:
  
  Options:
      -b --background  run in background (return immediately) (valid for -g only)
@@ -3385,7 +3385,7 @@ index ca647a85..2aa996ea 100755
                       for -G) (DANGEROUS)
  
  Debug:
-@@ -4103,7 +4120,7 @@ def gc_force(session, srUuid, force=False, dryRun=False, lockSR=False):
+@@ -4114,7 +4131,7 @@ def gc_force(session, srUuid, force=False, dryRun=False, lockSR=False):
          Util.log("Nothing was running, clear to proceed")
  
      if force:
@@ -7217,7 +7217,7 @@ index 6b0d0946..04883b7d 100644
          # Act
          with mock.patch('lock.Lock'):
 diff --git a/tests/test_blktap2.py b/tests/test_blktap2.py
-index e3eb09b0..e22fad50 100644
+index 978cfbfa..c80df372 100644
 --- a/tests/test_blktap2.py
 +++ b/tests/test_blktap2.py
 @@ -283,7 +283,7 @@ class TestVDI(unittest.TestCase):
@@ -7229,7 +7229,7 @@ index e3eb09b0..e22fad50 100644
          self.mock_vhdutil = vhdutil_patcher.start()
  
          mkdir_patcher = mock.patch('blktap2.os.mkdir', autospec=True)
-@@ -596,7 +596,7 @@ class TestVDI(unittest.TestCase):
+@@ -696,7 +696,7 @@ class TestVDI(unittest.TestCase):
          mock_vdi.path = "prt_path"
  
          # Return some sizes (all the same here)
@@ -7238,7 +7238,7 @@ index e3eb09b0..e22fad50 100644
  
          prt_tapdisk = blktap2.Tapdisk(
              1457, 3, 'vhd', 'dummy', 1)
-@@ -630,7 +630,7 @@ class TestVDI(unittest.TestCase):
+@@ -730,7 +730,7 @@ class TestVDI(unittest.TestCase):
          mock_vdi.path = "prt_path"
  
          # Return some sizes (all the same here)
@@ -7260,7 +7260,7 @@ index 530aee10..bf8d176c 100644
  import util
  import errno
 diff --git a/tests/test_cleanup.py b/tests/test_cleanup.py
-index bb6ffb8e..717128f3 100644
+index 9829a3db..81c4970e 100644
 --- a/tests/test_cleanup.py
 +++ b/tests/test_cleanup.py
 @@ -10,11 +10,11 @@ import uuid
@@ -7351,8 +7351,8 @@ index bb6ffb8e..717128f3 100644
 -        self.assertEqual(0, mock_vhdutil.repair.call_count)
 +        self.assertEqual(0, mock_vhdutil.return_value.repair.call_count)
  
-     def test_tag_children_for_relink_activation(self):
-         """
+     @mock.patch('cleanup.journaler.Journaler', autospec=True)
+     def test_coalesce_relink_abort_keeps_journal(self, mock_journaler):
 diff --git a/tests/test_on_slave.py b/tests/test_on_slave.py
 index 03fdbc32..a39dad09 100644
 --- a/tests/test_on_slave.py

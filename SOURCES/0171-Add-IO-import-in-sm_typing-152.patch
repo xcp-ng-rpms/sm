@@ -1,4 +1,4 @@
-From a6ef37877c32a78cc486e354c2f370fbaf8f6140 Mon Sep 17 00:00:00 2001
+From 7ad47f6639d41b8837f7510b7c332230a9d31f60 Mon Sep 17 00:00:00 2001
 From: Mathieu Labourier <mathieu.labourier@vates.tech>
 Date: Wed, 5 Aug 2026 17:19:01 +0200
 Subject: [PATCH] Add IO import in sm_typing (#152)

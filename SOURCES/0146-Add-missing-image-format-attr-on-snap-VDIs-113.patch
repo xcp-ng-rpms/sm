@@ -1,4 +1,4 @@
-From bf04977f434d90fc71f93cfec7ed326b805f664c Mon Sep 17 00:00:00 2001
+From 04e149cca1cac91ca420e043d4fe2efdc6cb17e6 Mon Sep 17 00:00:00 2001
 From: Goulven Riou <goulven.riou@vates.tech>
 Date: Tue, 16 Dec 2025 15:05:24 +0100
 Subject: [PATCH] Add missing image-format attr on snap VDIs (#113)

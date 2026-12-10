@@ -1,4 +1,4 @@
-From 1626de58e3c38d807d3865f04b6cef3b860079a3 Mon Sep 17 00:00:00 2001
+From 9030db032a40b54cee24698b79431e2573669ceb Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Thu, 5 Dec 2024 15:23:59 +0100
 Subject: [PATCH] refactor(vhdutil): move LOCK_TYPE_SR from vhdutil.py to
@@ -311,7 +311,7 @@ index 91d2dfe3..ac413268 100755
  
          self.path = os.path.join(SR.MOUNT_BASE, sr_uuid)
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 7c647d7d..00866772 100755
+index 1d82f51b..c9de2524 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -1970,7 +1970,7 @@ class SR(object):
@@ -323,7 +323,7 @@ index 7c647d7d..00866772 100755
          else:
              Util.log("Requested no SR locking")
          self.name = self.xapi.srRecord["name_label"]
-@@ -3920,7 +3920,7 @@ class LockActive:
+@@ -3931,7 +3931,7 @@ class LockActive:
      """
      def __init__(self, srUuid):
          self._lock = lock.Lock(LOCK_TYPE_GC_ACTIVE, srUuid)
@@ -608,7 +608,7 @@ index 4ec6143a..d5598b95 100644
      def test_snapshot_secondary_success(self, mock_xenapi, mock_lock):
          """
 diff --git a/tests/test_LVHDoHBASR.py b/tests/test_LVHDoHBASR.py
-index da88e461..ce99d736 100644
+index 9b008a3a..1ce625bb 100644
 --- a/tests/test_LVHDoHBASR.py
 +++ b/tests/test_LVHDoHBASR.py
 @@ -82,7 +82,7 @@ class TestLVHDoHBASR(unittest.TestCase):
@@ -970,10 +970,10 @@ index 47d72b89..da614a2f 100644
      @mock.patch('xs_errors.XML_DEFS', new=XML_DEFS)
      def test_scan_with_invalid_zfs_path(
 diff --git a/tests/test_cleanup.py b/tests/test_cleanup.py
-index 2b702eab..ceaeb9f3 100644
+index ec133ed4..8abc273a 100644
 --- a/tests/test_cleanup.py
 +++ b/tests/test_cleanup.py
-@@ -1985,7 +1985,7 @@ class TestLockGCActive(unittest.TestCase):
+@@ -2060,7 +2060,7 @@ class TestLockGCActive(unittest.TestCase):
  
      def test_can_acquire_when_already_holding_sr_lock(self):
          # Given

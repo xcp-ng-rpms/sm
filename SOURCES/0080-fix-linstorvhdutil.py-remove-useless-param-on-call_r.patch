@@ -1,4 +1,4 @@
-From 3a5f93f298ab6199120d65e525b696ee397ba46f Mon Sep 17 00:00:00 2001
+From 8cd2a77e2191c8f82352032de4edd0d82093933b Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Mon, 10 Feb 2025 17:35:26 +0100
 Subject: [PATCH] fix(linstorvhdutil.py): remove useless param on

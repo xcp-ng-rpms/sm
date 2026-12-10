@@ -1,4 +1,4 @@
-From b2d18b7a6e2dbb0fafd936e892cbeb175c78586d Mon Sep 17 00:00:00 2001
+From cf04a6b3e5f878d6534865651ac1b42c3d370752 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Thu, 19 Dec 2024 15:35:01 +0100
 Subject: [PATCH] refactor(cleanup.py): rename _sizeVHD (and getter) to
@@ -11,7 +11,7 @@ Signed-off-by: Ronan Abhamon <ronan.abhamon@vates.fr>
  2 files changed, 57 insertions(+), 57 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 68f23ef3..0591fd5c 100755
+index 6fe1220e..30b87e21 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -559,7 +559,7 @@ class VDI(object):
@@ -258,7 +258,7 @@ index 68f23ef3..0591fd5c 100755
  
  ################################################################################
  #
-@@ -2549,10 +2549,10 @@ class SR(object):
+@@ -2560,10 +2560,10 @@ class SR(object):
          that alter leaf-coalescibility of vdi"""
          tracker = self.CoalesceTracker(self)
          while not vdi.canLiveCoalesce(self.getStorageSpeed()):
@@ -271,7 +271,7 @@ index 68f23ef3..0591fd5c 100755
                  tracker.printReasoning()
                  raise util.SMException("VDI {uuid} could not be coalesced"
                                         .format(uuid=vdi.uuid))
-@@ -2655,7 +2655,7 @@ class SR(object):
+@@ -2666,7 +2666,7 @@ class SR(object):
              return False
          Util.log("Coalescing parent %s" % tempSnap)
          util.fistpoint.activate("LVHDRT_coaleaf_delay_2", self.uuid)
@@ -280,7 +280,7 @@ index 68f23ef3..0591fd5c 100755
          self._coalesce(tempSnap)
          if not vdi.isLeafCoalesceable():
              Util.log("The VDI tree appears to have been altered since")
-@@ -2767,7 +2767,7 @@ class SR(object):
+@@ -2778,7 +2778,7 @@ class SR(object):
  
      def _calcExtraSpaceNeeded(self, child, parent) -> int:
          assert(VdiType.isCowImage(parent.vdi_type))
@@ -290,7 +290,7 @@ index 68f23ef3..0591fd5c 100755
              extra = 0
          return extra
 diff --git a/tests/test_cleanup.py b/tests/test_cleanup.py
-index f87c0e28..bb6ffb8e 100644
+index 10449949..9829a3db 100644
 --- a/tests/test_cleanup.py
 +++ b/tests/test_cleanup.py
 @@ -682,12 +682,12 @@ class TestSR(unittest.TestCase):
@@ -349,7 +349,7 @@ index f87c0e28..bb6ffb8e 100644
  
      @mock.patch('cleanup.Util.log')
      def test_findLeafCoalesceable_forbidden1(self, mock_log):
-@@ -1890,13 +1890,13 @@ class TestSR(unittest.TestCase):
+@@ -1965,13 +1965,13 @@ class TestSR(unittest.TestCase):
          mock_parent.vdi_type = VdiType.VHD
          mock_parent.parent = None
          mock_parent.raw = False
@@ -365,7 +365,7 @@ index f87c0e28..bb6ffb8e 100644
          mock_vdi.parent = mock_parent
  
          sr._doCoalesceLeaf(mock_vdi)
-@@ -1912,13 +1912,13 @@ class TestSR(unittest.TestCase):
+@@ -1987,13 +1987,13 @@ class TestSR(unittest.TestCase):
          mock_parent.vdi_type = VdiType.VHD
          mock_parent.parent = mock.MagicMock()
          mock_parent.raw = False

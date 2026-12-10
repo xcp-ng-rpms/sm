@@ -1,4 +1,4 @@
-From 734c1e1d65cec0e9606d89413d7893d812dd0ae9 Mon Sep 17 00:00:00 2001
+From bda6698a8b6aa91120bf4b14bc3d2a61f017b8f6 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Wed, 6 May 2026 11:47:37 +0200
 Subject: [PATCH] fix(linstor): add backward compatibility for `getInfo`

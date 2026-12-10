@@ -1,4 +1,4 @@
-From aadfc3151f6845e27f87829aafabc2bdca2e2758 Mon Sep 17 00:00:00 2001
+From e03eab7b7e319995a551b4bd6d938b3b74730004 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Tue, 4 Aug 2026 18:27:14 +0200
 Subject: [PATCH] fix(RAWVDI): define vdi_type for RAWVDI (#151)

@@ -1,4 +1,4 @@
-From 11300aaafe3f2bff19b4b53ece358be78a1fd93a Mon Sep 17 00:00:00 2001
+From f33a46fa2fc17bcc169e4440a23c8b6ce6407171 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Thu, 10 Apr 2025 10:39:54 +0200
 Subject: [PATCH] fix(LinstorSR): simplify _kick_gc code using systemd service

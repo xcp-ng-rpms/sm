@@ -1,4 +1,4 @@
-From 16ddb364756c54bc5df6706798694455abc0c8a4 Mon Sep 17 00:00:00 2001
+From 99742092aa65a3f6947b939ac382fc5e78c29c45 Mon Sep 17 00:00:00 2001
 From: Antoine Bartuccio <antoine.bartuccio@vates.tech>
 Date: Fri, 31 Oct 2025 13:00:42 +0100
 Subject: [PATCH] fix(linstorvolumemanager): don't allow InUse volumes to be

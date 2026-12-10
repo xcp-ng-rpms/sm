@@ -1,4 +1,4 @@
-From 2c802135aa0c6cb80c603c0fb92cd46a5ee44be9 Mon Sep 17 00:00:00 2001
+From 85d4d7d5c5cef9e936b947be3bff19ee61766117 Mon Sep 17 00:00:00 2001
 From: Alexandre Sollier <github@kuruyia.net>
 Date: Fri, 6 Nov 2026 14:30:11 +0100
 Subject: [PATCH] fix(linstor): don't remove diskless resource if it's still

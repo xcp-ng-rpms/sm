@@ -1,4 +1,4 @@
-From d35e33cf390a871b4065a6065c25845d113060ac Mon Sep 17 00:00:00 2001
+From fd494b4eefe5caa9e5158598eab455e1d3f06670 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Tue, 3 Feb 2026 14:20:29 +0100
 Subject: [PATCH] feat(linstor): simplify `get_controller_uri` using `ss`

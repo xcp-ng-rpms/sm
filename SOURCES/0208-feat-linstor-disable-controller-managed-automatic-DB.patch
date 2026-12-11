@@ -1,0 +1,80 @@
+From 60ac69bb3a4e822ce29cdee62a56a0f2f4086f13 Mon Sep 17 00:00:00 2001
+From: Alexandre Sollier <github@kuruyia.net>
+Date: Fri, 4 Dec 2026 22:39:18 +0100
+Subject: [PATCH] feat(linstor): disable controller-managed automatic DB backup
+ (#209)
+
+LINSTOR v1.35.1 introduces automatic scheduled backups of the database,
+that happens by default every day at 4 am in `/var/lib/linstor/`.
+
+This adds a new function that is called each time the PBD of a LINSTOR
+SR is attached on the host where the LINSTOR controller is running, and
+that makes sure the controller properties that the SM expects are
+correctly set.
+
+Currently, only the `AutoDbExport/Cron` property is set to `off` to
+disable automatic backups on the controller side, since the SM LINSTOR
+driver already implements those.
+We keep this implemented in the SM since we want to apply the same
+retention policy to both automatic and volume management-related
+database backups. We are also backing up the database to two different
+directories, which isn't allowed by LINSTOR's implementation.
+
+Each expected property is individually set, and errors on setting them
+are ignored. For the current use case, this is done for backwards
+compatibility since LINSTOR controllers prior to v1.35.1 do not
+recognize this property.
+
+Signed-off-by: Alexandre Sollier <alexandre.sollier@vates.tech>
+---
+ drivers/LinstorSR.py            |  7 +++++--
+ drivers/linstorvolumemanager.py | 18 ++++++++++++++++++
+ 2 files changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/LinstorSR.py b/drivers/LinstorSR.py
+index 2e4d3f06..fd74cd45 100755
+--- a/drivers/LinstorSR.py
++++ b/drivers/LinstorSR.py
+@@ -750,8 +750,11 @@ class LinstorSR(SR.SR):
+                 opterr='no such group: {}'.format(self._group_name)
+             )
+ 
+-        if self._monitor_db_quorum and self.is_master():
+-            self._linstor.set_drbd_ha_properties(DATABASE_VOLUME_NAME)
++        if self.is_master():
++            if self._monitor_db_quorum:
++                self._linstor.set_drbd_ha_properties(DATABASE_VOLUME_NAME)
++
++            self._linstor.set_controller_properties()
+ 
+     @override
+     @_locked_load
+diff --git a/drivers/linstorvolumemanager.py b/drivers/linstorvolumemanager.py
+index c5a608fd..7cffb075 100755
+--- a/drivers/linstorvolumemanager.py
++++ b/drivers/linstorvolumemanager.py
+@@ -644,6 +644,24 @@ class LinstorVolumeManager(object):
+                     break
+         return disconnected_hosts
+ 
++    def set_controller_properties(self):
++        """
++        Set controller properties required by the SR.
++        Each property is set on a best-effort basis, and failure to set one
++        is ignored.
++        """
++
++        properties = {
++            'AutoDbExport/Cron': 'off'
++        }
++
++        for key, value in properties.items():
++            result = self._linstor.controller_set_prop(key, value)
++            error_str = self._get_error_str(result)
++
++            if error_str:
++                self._logger(f'Could not set controller property `{key}` to `{value}`: {error_str}')
++
+     def check_volume_exists(self, volume_uuid):
+         """
+         Check if a volume exists in the SR.

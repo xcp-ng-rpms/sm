@@ -1,4 +1,4 @@
-From 265e4135aa850d7cff1c259b3b4b53f5a4360e20 Mon Sep 17 00:00:00 2001
+From fb94c2f7c029f94dfc49b18fccda84ade7556a39 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Thu, 30 Jul 2026 17:40:31 +0200
 Subject: [PATCH] fix(linstor): use quotes on linstor type annotations (#150)

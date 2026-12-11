@@ -1,6 +1,6 @@
-%global package_speccommit 8afb29c13696d0517ac2ff1064e5d5b040bc9aa9
+%global package_speccommit d99ab730d856a847c5d996535f06265e2c2d0d97
 %global usver 3.2.12
-%global xsver 25
+%global xsver 28
 %global xsrel %{xsver}%{?xscount}%{?xshash}
 %global package_srccommit v3.2.12
 
@@ -9,7 +9,7 @@
 Summary: sm - XCP storage managers
 Name:    sm
 Version: 3.2.12
-Release: %{?xsrel}.3%{?dist}
+Release: %{?xsrel}.1%{?dist}
 License: LGPL
 URL:  https://github.com/xapi-project/sm
 Source0: sm-3.2.12.tar.gz
@@ -52,14 +52,19 @@ Patch34: fix_pfx_sr_probe
 Patch35: CA-423293_decode_error_string
 Patch36: CP-311724_optimise_tapdisk_from_minor
 Patch37: CP-313057_improve_failure_path_speed
-Patch38: add_udev_rules_for_purestorage_-_best_practices.patch
-Patch39: update_pure_storage_udev_1.patch
-Patch40: update_pure_storage_udev_2.patch
-Patch41: CA-425972_log_sg_readcap_errors
-Patch42: CA-428978_handle_missing_fd_dir
-Patch43: CP-308587_update_netapp_multipath
-Patch44: CA-413325_log_what_lvs_shows_on_failure
-Patch45: CA-427749_Improve_SM_cleanup
+Patch38: CA-430138_fix_lvhdohbasr_super_call
+Patch39: add_udev_rules_for_purestorage_-_best_practices.patch
+Patch40: update_pure_storage_udev_1.patch
+Patch41: update_pure_storage_udev_2.patch
+Patch42: CA-425972_log_sg_readcap_errors
+Patch43: CA-428978_handle_missing_fd_dir
+Patch44: CA-431333_drop_stale_relink_journal
+Patch45: CP-308587_update_netapp_multipath
+Patch46: CA-413325_log_what_lvs_shows_on_failure
+Patch47: CA-427749_Improve_SM_cleanup
+Patch48: ca-431332_dont_fail_destroy_with_no_sysfs_delete
+Patch49: CA-432483_cover_relink_journal_and_lvhdohbasr_load
+Patch50: CA-432744_clear_stale_activating_key
 
 %define __python python3
 
@@ -98,7 +103,7 @@ Obsoletes: sm-additional-drivers
 
 # XCP-ng patches
 # Generated from our sm repository
-# git format-patch v3.2.12-25-xcpng..HEAD --no-signature --no-numbered --grep='^chore(ci):' --invert-grep
+# git format-patch v3.2.12-28-xcpng..HEAD --no-signature --no-numbered --grep='^chore(ci):' --invert-grep
 Patch1001: 0001-Update-xs-sm.service-s-description-for-XCP-ng.patch
 Patch1002: 0002-feat-drivers-add-CephFS-and-GlusterFS-drivers.patch
 Patch1003: 0003-feat-drivers-add-XFS-driver.patch
@@ -305,6 +310,20 @@ Patch1203: 0203-feat-linstor-set-a-max_workers-for-linstor-scan-185.patch
 Patch1204: 0204-fix-qcow2util-handle-undefined-before-job-started-17.patch
 Patch1205: 0205-feat-qcow2util-Support-Qcow2-subclusters-170.patch
 Patch1206: 0206-fix-linstor-retry-build-volumes-on-manager-instantia.patch
+Patch1207: 0207-fix-FileSR-fix-the-error-message-of-reset_leaf-205.patch
+Patch1208: 0208-feat-linstor-disable-controller-managed-automatic-DB.patch
+Patch1209: 0209-fix-linstor-add-missing-capability-to-Linstor-SR-201.patch
+Patch1210: 0210-fix-lvmcowutil-don-t-crash-when-LV-disappears-in-get.patch
+Patch1211: 0211-refactor-linstor-add-GC-volume-deletion-helper-161.patch
+Patch1212: 0212-feat-linstor-add-counter-to-GC-volume-deletion-prefi.patch
+Patch1213: 0213-fix-linstor-handle-non-existing-volumes-when-updatin.patch
+Patch1214: 0214-fix-linstor-handle-volume-creation-failure-in-clone-.patch
+Patch1215: 0215-fix-systemd-use-OnCalendar-for-SR-health-check-timer.patch
+Patch1216: 0216-fix-cleanup-untag-relinking-on-leaves-moved-during-c.patch
+Patch1217: 0217-fix-linstor-stop-retrying-volume-creation-when-clean.patch
+Patch1218: 0218-fix-LVMSR-fix-the-error-message-of-reset_leaf-218.patch
+Patch1219: 0219-fix-linstor-don-t-abort-GC-when-running-on-local-hos.patch
+Patch1220: 0220-fix-linstor-keep-DB-backups-out-of-DB-mountpoint-rob.patch
 
 %description
 This package contains storage backends used in XCP
@@ -629,6 +648,34 @@ then
 fi
 
 %changelog
+* Thu Dec 10 2026 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.2.12-28.1
+- Rebase on 3.2.12-28
+- Sync patches with our latest 3.2.12-8.3 branch
+- Add new patches:
+  - 0207-fix-FileSR-fix-the-error-message-of-reset_leaf-205.patch
+  - 0208-feat-linstor-disable-controller-managed-automatic-DB.patch
+  - 0209-fix-linstor-add-missing-capability-to-Linstor-SR-201.patch
+  - 0210-fix-lvmcowutil-don-t-crash-when-LV-disappears-in-get.patch
+  - 0211-refactor-linstor-add-GC-volume-deletion-helper-161.patch
+  - 0212-feat-linstor-add-counter-to-GC-volume-deletion-prefi.patch
+  - 0213-fix-linstor-handle-non-existing-volumes-when-updatin.patch
+  - 0214-fix-linstor-handle-volume-creation-failure-in-clone-.patch
+  - 0215-fix-systemd-use-OnCalendar-for-SR-health-check-timer.patch
+  - 0216-fix-cleanup-untag-relinking-on-leaves-moved-during-c.patch
+  - 0217-fix-linstor-stop-retrying-volume-creation-when-clean.patch
+  - 0218-fix-LVMSR-fix-the-error-message-of-reset_leaf-218.patch
+  - 0219-fix-linstor-don-t-abort-GC-when-running-on-local-hos.patch
+  - 0220-fix-linstor-keep-DB-backups-out-of-DB-mountpoint-rob.patch
+- *** Upstream changelog ***
+  * Tue Oct 27 2026 Mark Syms <mark.syms@citrix.com> - 3.2.12-28
+  - CA-432744: clear a stale activating key on writable activate
+  * Mon Oct 19 2026 Mark Syms <mark.syms@citrix.com> - 3.2.12-27
+  - Build fixes
+  * Wed Oct 14 2026 Mark Syms <mark.syms@citrix.com> - 3.2.12-26
+  - CA-430138: fix LVHDoHBASR.load() TypeError under dynamic module loading
+  - CA-431333: drop the relink journal when the relink is abandoned
+  - CA-431332: dont fail destroy when there is no sysfs delete
+
 * Fri Nov 13 2026 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.2.12-25.3
 - Add new patches:
   - 0194-fix-linstor-improve-ss-command-speed-184.patch

@@ -1,4 +1,4 @@
-From 69d36e24e1cb99d546441a7381e951b93b770ac0 Mon Sep 17 00:00:00 2001
+From 02d0d32601c3ba082fc66591154dac29bb30f50b Mon Sep 17 00:00:00 2001
 From: Mathieu Labourier <mathieu.labourier@vates.tech>
 Date: Mon, 18 May 2026 12:24:33 +0200
 Subject: [PATCH] fix(linstor): abort GC for slave if VHD chain is open on
@@ -120,7 +120,7 @@ index 4c2ef3c3..79521805 100755
  
          sr.srcmd.params['vdi_ref'] = vdi_ref
 diff --git a/drivers/blktap2.py b/drivers/blktap2.py
-index b4b29a00..36c949d2 100755
+index 7c412575..574553d4 100755
 --- a/drivers/blktap2.py
 +++ b/drivers/blktap2.py
 @@ -17,7 +17,6 @@
@@ -251,7 +251,7 @@ index b4b29a00..36c949d2 100755
                      try:
                          tapdisk = cls.__from_blktap(blktap)
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index daf11a2e..c5f79ccd 100755
+index 7f1448e8..efe5ea20 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -18,7 +18,7 @@
@@ -273,7 +273,7 @@ index daf11a2e..c5f79ccd 100755
      from linstorvolumemanager import PERSISTENT_PREFIX as LINSTOR_PERSISTENT_PREFIX
  
      LINSTOR_AVAILABLE = True
-@@ -3897,17 +3896,58 @@ class LinstorSR(SR):
+@@ -3908,17 +3907,58 @@ class LinstorSR(SR):
  
      def _checkSlaves(self, vdi):
          try:
@@ -708,7 +708,7 @@ index 40652402..fd5b60a2 100755
              if realpath != device_path:
                  util.SMlog(
 diff --git a/drivers/util.py b/drivers/util.py
-index ee2a753b..48ed91e7 100755
+index 58160b38..23abc24a 100755
 --- a/drivers/util.py
 +++ b/drivers/util.py
 @@ -16,6 +16,9 @@
@@ -755,7 +755,7 @@ index ee2a753b..48ed91e7 100755
  def _getVDI(srobj, vdi_uuid):
      vdi = srobj.session.xenapi.VDI.get_by_uuid(vdi_uuid)
      ref = srobj.session.xenapi.VDI.get_record(vdi)
-@@ -1533,6 +1556,17 @@ def pid_is_alive(pid):
+@@ -1534,6 +1557,17 @@ def pid_is_alive(pid):
          return False
  
  
@@ -773,7 +773,7 @@ index ee2a753b..48ed91e7 100755
  # Looks at /proc and figures either
  #   If a process is still running (default), returns open file names
  #   If any running process has open handles to the given file (process = False)
-@@ -2221,3 +2255,25 @@ def conditional_decorator(decorator, condition):
+@@ -2222,3 +2256,25 @@ def conditional_decorator(decorator, condition):
              return func
          return decorator(func)
      return wrapper

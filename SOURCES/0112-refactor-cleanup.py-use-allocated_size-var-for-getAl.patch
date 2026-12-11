@@ -1,4 +1,4 @@
-From 61e429031b0892b80881cefa929eeecc9d99ff87 Mon Sep 17 00:00:00 2001
+From a545b37c70aa39191d1c5405c3974b7ff82fa698 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Fri, 20 Dec 2024 15:42:01 +0100
 Subject: [PATCH] refactor(cleanup.py): use allocated_size var for
@@ -10,7 +10,7 @@ Signed-off-by: Ronan Abhamon <ronan.abhamon@vates.fr>
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index fdd91fc1..5c0c8a6c 100755
+index a1623ff8..f47c84a2 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -681,13 +681,13 @@ class VDI(object):

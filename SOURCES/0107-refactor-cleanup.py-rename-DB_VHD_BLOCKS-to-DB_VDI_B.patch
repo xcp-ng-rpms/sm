@@ -1,4 +1,4 @@
-From 11e4bb337703090accbfdb05476359302f0d8570 Mon Sep 17 00:00:00 2001
+From eebfdd1d20e5f92823806433e9d7f3974a66c857 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Thu, 19 Dec 2024 15:21:56 +0100
 Subject: [PATCH] refactor(cleanup.py): rename DB_VHD_BLOCKS to DB_VDI_BLOCKS
@@ -23,7 +23,7 @@ index e53d1ea3..b3da31bf 100755
              cleanup.VDI.DB_VDI_ACTIVATING]
  
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 25f6c8a0..29294d82 100755
+index a98ba9d3..136db00a 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -507,7 +507,7 @@ class VDI(object):
@@ -80,7 +80,7 @@ index 25f6c8a0..29294d82 100755
                  vdi.updateBlockInfo()
  
      def cleanupCoalesceJournals(self):
-@@ -2734,7 +2734,7 @@ class SR(object):
+@@ -2745,7 +2745,7 @@ class SR(object):
          # update the VDI record
          if vdi.parent.vdi_type == VdiType.RAW:
              vdi.parent.setConfig(VDI.DB_VDI_TYPE, VdiType.RAW)
@@ -89,7 +89,7 @@ index 25f6c8a0..29294d82 100755
          util.fistpoint.activate("LVHDRT_coaleaf_after_vdirec", self.uuid)
  
          self._updateNode(vdi)
-@@ -3113,7 +3113,7 @@ class LVHDSR(SR):
+@@ -3124,7 +3124,7 @@ class LVHDSR(SR):
          for vdi in self.vdis.values():
              if vdi.scanError or not VdiType.isCowImage(vdi.vdi_type) or len(vdi.children) == 0:
                  continue
@@ -98,7 +98,7 @@ index 25f6c8a0..29294d82 100755
                  return True
          return False
  
-@@ -3123,7 +3123,7 @@ class LVHDSR(SR):
+@@ -3134,7 +3134,7 @@ class LVHDSR(SR):
          for vdi in self.vdis.values():
              if vdi.scanError or not VdiType.isCowImage(vdi.vdi_type) or len(vdi.children) == 0:
                  continue

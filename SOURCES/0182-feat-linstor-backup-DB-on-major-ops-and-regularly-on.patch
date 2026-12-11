@@ -1,4 +1,4 @@
-From 42239ec8d08ddf2cc2d4c2a315e1573063df03e6 Mon Sep 17 00:00:00 2001
+From f5ce696d38e8350d9e68ebe5ce805fdad48a147b Mon Sep 17 00:00:00 2001
 From: Ythogtha <yth@ythogtha.org>
 Date: Mon, 7 Sep 2026 18:45:08 +0200
 Subject: [PATCH] feat(linstor): backup DB on major ops and regularly on

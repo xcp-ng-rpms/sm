@@ -1,4 +1,4 @@
-From df51b0883a57dc908f6cc5361b376ee96d01a70a Mon Sep 17 00:00:00 2001
+From 0f02168042e69ffe923897c2e79bddf724f72b42 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Wed, 11 Dec 2024 11:14:27 +0100
 Subject: [PATCH] fix(linstorvhdutil): coalesce helper returns the sector count

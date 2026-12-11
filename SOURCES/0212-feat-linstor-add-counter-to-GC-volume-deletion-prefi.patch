@@ -1,0 +1,76 @@
+From a4a846e5d7c888160e3045bc67af397f223a50e6 Mon Sep 17 00:00:00 2001
+From: Alexandre Sollier <alexandre.sollier@vates.tech>
+Date: Wed, 2 Sep 2026 11:15:33 +0200
+Subject: [PATCH] feat(linstor): add counter to GC volume deletion prefix
+ (#161)
+
+When a snapshot operation has failed, a rollback operation takes place
+which marks the new leaf volume (which took the UUID of the volume being
+snapshotted) for deletion, and updates the UUID of the volume being
+snapshotted back to its original UUID.
+
+The reason for the snapshot having failed may last for quite some time,
+and the GC may not be able to actually destroy the volumes that are
+marked for deletion.
+
+If such a scenario occurs, further snapshot attempts will also fail, but
+the rollback operation will also fail because a volume with the UUID of
+the volume to snapshot was already marked for deletion by the first
+snapshot attempt.
+
+This fixes the issue by introducing a counter to the prefix of volume
+UUIDs that are marked for deletion, therefore allowing multiple of them
+co-existing until the underlying storage issues are fixed.
+
+Signed-off-by: Alexandre Sollier <alexandre.sollier@vates.tech>
+---
+ drivers/linstorvolumemanager.py | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/linstorvolumemanager.py b/drivers/linstorvolumemanager.py
+index 4b46a12c..9f45da6f 100755
+--- a/drivers/linstorvolumemanager.py
++++ b/drivers/linstorvolumemanager.py
+@@ -270,6 +270,7 @@ class LinstorVolumeManagerError(Exception):
+     ERR_GROUP_NOT_EXISTS = 4,
+     ERR_VOLUME_IN_USE = 5,
+     ERR_REPAIR_REQUIRED = 6,
++    ERR_VOLUME_PROPERTIES_NOT_EMPTY = 7,
+ 
+     def __init__(self, message, code=ERR_GENERIC):
+         super(LinstorVolumeManagerError, self).__init__(message)
+@@ -1141,7 +1142,8 @@ class LinstorVolumeManager(object):
+             raise LinstorVolumeManagerError(
+                 'Cannot update volume uuid {} to {}: '
+                 .format(volume_uuid, new_volume_uuid) +
+-                'this last one is not empty'
++                'this last one is not empty',
++                LinstorVolumeManagerError.ERR_VOLUME_PROPERTIES_NOT_EMPTY
+             )
+ 
+         try:
+@@ -1225,9 +1227,21 @@ class LinstorVolumeManager(object):
+         if volume_uuid.startswith(DELETED_PREFIX):
+             return
+ 
+-        self.update_volume_uuid(
+-            volume_uuid, DELETED_PREFIX + volume_uuid, force=force
+-        )
++        deleted_prefix_counter = 0
++        while True:
++            new_volume_uuid = f'{DELETED_PREFIX}{deleted_prefix_counter}_{volume_uuid}'
++
++            try:
++                self.update_volume_uuid(volume_uuid, new_volume_uuid, force=force)
++                break
++            except LinstorVolumeManagerError as e:
++                if e.code not in (
++                    LinstorVolumeManagerError.ERR_VOLUME_EXISTS,
++                    LinstorVolumeManagerError.ERR_VOLUME_PROPERTIES_NOT_EMPTY
++                ):
++                    raise
++
++                deleted_prefix_counter += 1
+ 
+     def update_volume_name(self, volume_uuid, volume_name):
+         """

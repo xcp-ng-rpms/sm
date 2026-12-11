@@ -1,4 +1,4 @@
-From 0e4f6fbcb515916443915c624e2989133d88402f Mon Sep 17 00:00:00 2001
+From 984da38f53c6c05b6b11e814ff7c050f1eceb5fa Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Fri, 20 Nov 2020 16:42:52 +0100
 Subject: [PATCH] feat(LinstorSR): import all 8.2 changes
@@ -2200,7 +2200,7 @@ index e7022ca9..52d5c26e 100755
  else:
      SR.registerSR(LinstorSR)
 diff --git a/drivers/blktap2.py b/drivers/blktap2.py
-index b5e74f44..a2665aa5 100755
+index a9c05ae7..61884ada 100755
 --- a/drivers/blktap2.py
 +++ b/drivers/blktap2.py
 @@ -50,6 +50,12 @@ import VDI as sm
@@ -2242,7 +2242,7 @@ index b5e74f44..a2665aa5 100755
                          tapdisk = cls.__from_blktap(blktap)
                          node = '/sys/dev/block/%d:%d' % (tapdisk.major(), tapdisk.minor)
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 2bec0b3a..3f5d6ae1 100755
+index 1bea56c0..aad0e609 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -53,8 +53,11 @@ from time import monotonic as _time
@@ -2551,7 +2551,7 @@ index 2bec0b3a..3f5d6ae1 100755
      class LogFilter:
          def __init__(self, sr):
              self.sr = sr
-@@ -2294,7 +2442,7 @@ class SR:
+@@ -2305,7 +2453,7 @@ class SR:
  
      def _coalesceLeaf(self, vdi):
          """Leaf-coalesce VDI vdi. Return true if we succeed, false if we cannot
@@ -2560,7 +2560,7 @@ index 2bec0b3a..3f5d6ae1 100755
          that alter leaf-coalescibility of vdi"""
          tracker = self.CoalesceTracker(self)
          while not vdi.canLiveCoalesce(self.getStorageSpeed()):
-@@ -2513,7 +2661,7 @@ class SR:
+@@ -2524,7 +2672,7 @@ class SR:
          self.forgetVDI(origParentUuid)
          self._finishCoalesceLeaf(parent)
          self._updateSlavesOnResize(parent)
@@ -2569,7 +2569,7 @@ index 2bec0b3a..3f5d6ae1 100755
      def _calcExtraSpaceNeeded(self, child, parent):
          assert(not parent.raw)  # raw parents not supported
          extra = child.getSizeVHD() - parent.getSizeVHD()
-@@ -2547,9 +2695,9 @@ class SR:
+@@ -2558,9 +2706,9 @@ class SR:
                  del self.vdis[uuid]
  
      def _handleInterruptedCoalesceLeaf(self):
@@ -2582,7 +2582,7 @@ index 2bec0b3a..3f5d6ae1 100755
          finish the operation"""
          # abstract
          pass
-@@ -2630,10 +2778,10 @@ class FileSR(SR):
+@@ -2641,10 +2789,10 @@ class FileSR(SR):
              self.xapi.markCacheSRsDirty()
  
      def cleanupCache(self, maxAge=-1):
@@ -2597,7 +2597,7 @@ index 2bec0b3a..3f5d6ae1 100755
          <maxAge> hours.
          Return number of caches removed.
          """
-@@ -3125,7 +3273,6 @@ class LinstorSR(SR):
+@@ -3136,7 +3284,6 @@ class LinstorSR(SR):
              )
  
          SR.__init__(self, uuid, xapi, createLock, force)
@@ -2605,7 +2605,7 @@ index 2bec0b3a..3f5d6ae1 100755
          self.path = LinstorVolumeManager.DEV_ROOT_PATH
          self._reloadLinstor()
  
-@@ -3152,6 +3299,12 @@ class LinstorSR(SR):
+@@ -3163,6 +3310,12 @@ class LinstorSR(SR):
          self.logFilter.logState()
          self._handleInterruptedCoalesceLeaf()
  
@@ -2618,7 +2618,7 @@ index 2bec0b3a..3f5d6ae1 100755
      def _reloadLinstor(self):
          session = self.xapi.session
          host_ref = util.get_this_host_ref(session)
-@@ -3164,12 +3317,13 @@ class LinstorSR(SR):
+@@ -3175,12 +3328,13 @@ class LinstorSR(SR):
          dconf = session.xenapi.PBD.get_device_config(pbd)
          group_name = dconf['group-name']
  
@@ -2634,7 +2634,7 @@ index 2bec0b3a..3f5d6ae1 100755
              group_name,
              repair=True,
              logger=util.SMlog
-@@ -3202,40 +3356,79 @@ class LinstorSR(SR):
+@@ -3213,40 +3367,79 @@ class LinstorSR(SR):
  
          # TODO: Ensure metadata contains the right info.
  
@@ -2731,7 +2731,7 @@ index 2bec0b3a..3f5d6ae1 100755
  
      def _hasValidDevicePath(self, uuid):
          try:
-@@ -3245,6 +3438,16 @@ class LinstorSR(SR):
+@@ -3256,6 +3449,16 @@ class LinstorSR(SR):
              return False
          return True
  
@@ -2748,7 +2748,7 @@ index 2bec0b3a..3f5d6ae1 100755
      def _handleInterruptedCoalesceLeaf(self):
          entries = self.journaler.get_all(VDI.JRN_LEAF)
          for uuid, parentUuid in entries.items():
-@@ -3271,7 +3474,6 @@ class LinstorSR(SR):
+@@ -3282,7 +3485,6 @@ class LinstorSR(SR):
                  'Renaming parent back: {} -> {}'.format(childUuid, parentUuid)
              )
              parent.rename(parentUuid)
@@ -2756,7 +2756,7 @@ index 2bec0b3a..3f5d6ae1 100755
  
          child = self.getVDI(childUuid)
          if not child:
-@@ -3287,9 +3489,6 @@ class LinstorSR(SR):
+@@ -3298,9 +3500,6 @@ class LinstorSR(SR):
              Util.log('Updating the VDI record')
              child.setConfig(VDI.DB_VHD_PARENT, parentUuid)
              child.setConfig(VDI.DB_VDI_TYPE, vhdutil.VDI_TYPE_VHD)
@@ -2766,7 +2766,7 @@ index 2bec0b3a..3f5d6ae1 100755
  
          # TODO: Maybe deflate here.
  
-@@ -3298,10 +3497,7 @@ class LinstorSR(SR):
+@@ -3309,10 +3508,7 @@ class LinstorSR(SR):
          if not parent.hidden:
              parent._setHidden(True)
          self._updateSlavesOnUndoLeafCoalesce(parent, child)
@@ -2777,7 +2777,7 @@ index 2bec0b3a..3f5d6ae1 100755
  
      def _finishInterruptedCoalesceLeaf(self, childUuid, parentUuid):
          Util.log('*** FINISH LEAF-COALESCE')
-@@ -3314,32 +3510,21 @@ class LinstorSR(SR):
+@@ -3325,32 +3521,21 @@ class LinstorSR(SR):
          except XenAPI.Failure:
              pass
          self._updateSlavesOnResize(vdi)
@@ -2817,7 +2817,7 @@ index 2bec0b3a..3f5d6ae1 100755
  
  ################################################################################
  #
-@@ -3661,9 +3846,9 @@ def run_gc(session, srUuid, dryRun, immediate=False):
+@@ -3672,9 +3857,9 @@ def run_gc(session, srUuid, dryRun, immediate=False):
  
  
  def gc(session, srUuid, inBackground, dryRun=False):
@@ -7576,7 +7576,7 @@ index b225be0c..621e7e16 100755
                  logger=util.SMlog
              ).get_device_path(self.vdi_uuid)
 diff --git a/drivers/util.py b/drivers/util.py
-index 3c388a4b..011f849d 100755
+index 64a4ac8c..17d85a9f 100755
 --- a/drivers/util.py
 +++ b/drivers/util.py
 @@ -705,32 +705,10 @@ def get_master_ref(session):
@@ -7630,7 +7630,7 @@ index 3c388a4b..011f849d 100755
  
  def get_this_host_ref(session):
      host_uuid = get_this_host()
-@@ -2021,3 +2010,95 @@ def sessions_less_than_targets(other_config, device_config):
+@@ -2022,3 +2011,95 @@ def sessions_less_than_targets(other_config, device_config):
          return (sessions < targets)
      else:
          return False

@@ -1,4 +1,4 @@
-From 1af7da18e81b4b75992f5703f1367f197d02a23d Mon Sep 17 00:00:00 2001
+From 847fa4640def06dc197b38b6b4e37a8dcbe6ad3d Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Mon, 8 Dec 2025 14:00:40 +0100
 Subject: [PATCH] fix(linstor): print DRBDs open during chain check in RO mode

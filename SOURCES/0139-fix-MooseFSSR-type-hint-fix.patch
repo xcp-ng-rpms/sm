@@ -1,4 +1,4 @@
-From 8a8c19d50791128dc75391f331aa293df43ce2c6 Mon Sep 17 00:00:00 2001
+From ab93f1355952ef95690bebef26dad38c4a4ad24b Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Wed, 2 Jul 2025 14:58:46 +0200
 Subject: [PATCH] fix(MooseFSSR): type hint fix
@@ -29,10 +29,10 @@ index be305c48..7201e52e 100755
              self.sm_config['subdir'] = str(self.subdir)
              self.session.xenapi.SR.set_sm_config(self.sr_ref, self.sm_config)
 diff --git a/drivers/util.py b/drivers/util.py
-index b794b3e0..ee2a753b 100755
+index a4489411..58160b38 100755
 --- a/drivers/util.py
 +++ b/drivers/util.py
-@@ -2194,7 +2194,7 @@ def make_profile(name, function):
+@@ -2195,7 +2195,7 @@ def make_profile(name, function):
          SMlog('* End profiling of {} ({}) *'.format(name, filename))
  
  

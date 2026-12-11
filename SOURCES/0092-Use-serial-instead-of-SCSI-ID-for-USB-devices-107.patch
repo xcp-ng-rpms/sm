@@ -1,4 +1,4 @@
-From 95d0a91993634478e4ffacfa4abe4cd3f1374179 Mon Sep 17 00:00:00 2001
+From 65836d9a9c7ea9b887a2dc8643dc22814bb55396 Mon Sep 17 00:00:00 2001
 From: Frederic Bor <42858062+f-bor@users.noreply.github.com>
 Date: Tue, 9 Dec 2025 18:12:03 +0100
 Subject: [PATCH] Use serial instead of SCSI ID for USB devices (#107)
@@ -13,7 +13,7 @@ Signed-off-by: Frederic Bor <frederic.bor@wanadoo.fr>
  1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/util.py b/drivers/util.py
-index 65b95ce3..961a7a9a 100755
+index d5ed0f99..50b60de9 100755
 --- a/drivers/util.py
 +++ b/drivers/util.py
 @@ -1038,6 +1038,12 @@ def _isSCSIid(s):

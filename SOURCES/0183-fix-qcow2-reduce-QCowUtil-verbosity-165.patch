@@ -1,4 +1,4 @@
-From f9376974f3ab10ca7bd29dcbdc1ac708c6b7d0b6 Mon Sep 17 00:00:00 2001
+From 5facb1d48200c672477c3ad6ab8020af84b9f82d Mon Sep 17 00:00:00 2001
 From: Bartuccio Antoine <antoine.bartuccio@gmail.com>
 Date: Tue, 8 Sep 2026 19:36:50 +0200
 Subject: [PATCH] fix(qcow2): reduce `QCowUtil` verbosity (#165)

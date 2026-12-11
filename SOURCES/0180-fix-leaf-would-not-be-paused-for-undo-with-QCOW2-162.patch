@@ -1,4 +1,4 @@
-From 70a10ca6f1051e14637a08851c2fa48c12fac1e1 Mon Sep 17 00:00:00 2001
+From 13338d6dfbe2f00f7881fabfb59431efa3667c5a Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Thu, 3 Sep 2026 17:20:12 +0200
 Subject: [PATCH] fix: leaf would not be paused for undo with QCOW2 (#162)
@@ -13,7 +13,7 @@ Signed-off-by: Damien Thenot <damien.thenot@vates.tech>
  1 file changed, 5 insertions(+)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index c5f79ccd..4aee0ccf 100755
+index efe5ea20..3e877d1d 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -606,6 +606,10 @@ class VDI(object):
@@ -27,7 +27,7 @@ index c5f79ccd..4aee0ccf 100755
      def ensureUnpaused(self):
          if self.getConfig(self.DB_VDI_PAUSED) == "true":
              Util.log("Unpausing VDI %s" % self)
-@@ -3509,6 +3513,7 @@ class LVMSR(SR):
+@@ -3520,6 +3524,7 @@ class LVMSR(SR):
              parent._setHidden(True)
          if not parent.lvReadonly:
              self.lvmCache.setReadonly(parent.fileName, True)

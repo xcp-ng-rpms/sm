@@ -1,4 +1,4 @@
-From b0b179ee1f21d6c10bf863b265e3aa3e45e77043 Mon Sep 17 00:00:00 2001
+From 9708a3ca006681d9ce3853fd8cd90b12392b51cd Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Fri, 20 Dec 2024 15:37:14 +0100
 Subject: [PATCH] refactor(cleanup.py): rename vhdSize to coalescedSize
@@ -10,10 +10,10 @@ Signed-off-by: Ronan Abhamon <ronan.abhamon@vates.fr>
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 31f10520..fdd91fc1 100755
+index b91d4e84..a1623ff8 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
-@@ -2559,11 +2559,11 @@ class SR(object):
+@@ -2570,11 +2570,11 @@ class SR(object):
          tracker.printSummary()
          return self._liveLeafCoalesce(vdi)
  
@@ -27,7 +27,7 @@ index 31f10520..fdd91fc1 100755
          return speed
  
      def writeSpeedToFile(self, speed):
-@@ -2591,8 +2591,8 @@ class SR(object):
+@@ -2602,8 +2602,8 @@ class SR(object):
              Util.log("Closing file: {myfile}".format(myfile=path))
              self.unlock()
  

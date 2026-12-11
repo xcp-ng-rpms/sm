@@ -1,4 +1,4 @@
-From 5eaa4dfb112941c7d0c02d902b9fefb4730a4d82 Mon Sep 17 00:00:00 2001
+From 8b0f5c6ed980bf5b456f22bc3ca368d741687e8c Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Thu, 7 Nov 2024 15:50:22 +0100
 Subject: [PATCH] Makefile fix: don't execute precheck during installation

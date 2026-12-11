@@ -1,4 +1,4 @@
-From ca64b4172b09f2d2dabe834aadb4247937190018 Mon Sep 17 00:00:00 2001
+From f7b461506050a2bb3f991641867f6c9790b9e1de Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Wed, 16 Oct 2024 14:52:40 +0200
 Subject: [PATCH] Fix override of `VDI._do_snapshot`

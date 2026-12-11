@@ -1,4 +1,4 @@
-From bb562f8629cba03cb9331f54189f11986d1ce7a2 Mon Sep 17 00:00:00 2001
+From b3dea2f7103f3f97b81cdf7e36eaca7c67a627de Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Sun, 19 Jul 2026 22:22:20 +0200
 Subject: [PATCH] refactor(vhdutil): rename `_convertAllocatedSizeToBytes`

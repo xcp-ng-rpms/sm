@@ -1,4 +1,4 @@
-From 65430014778ce65a2cc587701c8473612fbc12cf Mon Sep 17 00:00:00 2001
+From 083eea0808c78682daa7a22a30ff5a82052a2ed3 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Tue, 18 Feb 2025 00:53:36 +0100
 Subject: [PATCH] fix(cleanup.py): resize on a primary host (#82)
@@ -18,7 +18,7 @@ Signed-off-by: Ronan Abhamon <ronan.abhamon@vates.fr>
  4 files changed, 110 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index aae654df..17578207 100755
+index 1854af3b..98e944fe 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -1761,6 +1761,61 @@ class LinstorVDI(VDI):

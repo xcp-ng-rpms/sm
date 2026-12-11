@@ -1,4 +1,4 @@
-From 934c3c9a14c909f92ba731995e54ff9c47a465b6 Mon Sep 17 00:00:00 2001
+From 06b7d6cad73ba163e2642e66593d7f007b475ed9 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Thu, 15 Oct 2026 23:26:45 +0200
 Subject: [PATCH] fix(linstor): health check helper broken due to API changes

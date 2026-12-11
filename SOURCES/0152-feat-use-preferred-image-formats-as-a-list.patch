@@ -1,4 +1,4 @@
-From 4c289754faad0ddd57d5285e81bdea0227a9fcef Mon Sep 17 00:00:00 2001
+From 137bf0e88792019e1c819ff8c2d79b6dd4dcb20f Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Wed, 29 Apr 2026 11:55:48 +0200
 Subject: [PATCH] feat: use preferred-image-formats as a list

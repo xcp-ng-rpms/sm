@@ -1,4 +1,4 @@
-From 18b1714cfaa0f8d1cd6b3b787557bcbb03576b66 Mon Sep 17 00:00:00 2001
+From 68c43f13879c042019d50d0ef8081d5fa6eafdd1 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Tue, 22 Oct 2024 14:33:13 +0200
 Subject: [PATCH] Fix override of VDI.load in LVHDVDI cleanup.py
@@ -11,7 +11,7 @@ Signed-off-by: Ronan Abhamon <ronan.abhamon@vates.fr>
  1 file changed, 12 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 8e283b0f..5eb79e09 100755
+index 41fdd91d..21a11600 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -1225,20 +1225,22 @@ class LVHDVDI(VDI):

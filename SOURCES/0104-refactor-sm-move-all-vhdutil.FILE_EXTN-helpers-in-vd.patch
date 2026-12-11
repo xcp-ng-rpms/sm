@@ -1,4 +1,4 @@
-From 159fe022b012d7dac006f0e29656960f2c9b895d Mon Sep 17 00:00:00 2001
+From 0357b86635573df64cfd583c59aa7d8204d367f4 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Fri, 13 Dec 2024 11:23:05 +0100
 Subject: [PATCH] refactor(sm): move all vhdutil.FILE_EXTN* helpers in
@@ -93,7 +93,7 @@ index b5eb71a2..06b85157 100755
      extractUuid = staticmethod(extractUuid)
  
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 2302fdf3..e8b30c65 100755
+index f7b201c4..2872f583 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -51,7 +51,7 @@ from lvmanager import LVActivator
@@ -148,7 +148,7 @@ index 2302fdf3..e8b30c65 100755
          self.path = os.path.join(self.sr.path, self.fileName)
          assert(not util.pathexists(self.path))
          Util.log("Renaming %s -> %s" % (oldPath, self.path))
-@@ -2866,7 +2866,7 @@ class FileSR(SR):
+@@ -2877,7 +2877,7 @@ class FileSR(SR):
                  self.vdis[uuid] = vdi
              vdi.load(vhdInfo)
          uuidsPresent = list(vhds.keys())
@@ -157,7 +157,7 @@ index 2302fdf3..e8b30c65 100755
          for rawName in rawList:
              uuid = FileVDI.extractUuid(rawName)
              uuidsPresent.append(uuid)
-@@ -2972,7 +2972,7 @@ class FileSR(SR):
+@@ -2983,7 +2983,7 @@ class FileSR(SR):
      def _scan(self, force):
          for i in range(SR.SCAN_RETRY_ATTEMPTS):
              error = False
@@ -166,7 +166,7 @@ index 2302fdf3..e8b30c65 100755
              vhds = vhdutil.getAllVHDs(pattern, FileVDI.extractUuid)
              for uuid, vhdInfo in vhds.items():
                  if vhdInfo.error:
-@@ -3016,10 +3016,10 @@ class FileSR(SR):
+@@ -3027,10 +3027,10 @@ class FileSR(SR):
          entries = self.journaler.getAll(VDI.JRN_LEAF)
          for uuid, parentUuid in entries.items():
              fileList = os.listdir(self.path)
@@ -244,7 +244,7 @@ index 2042dea6..2b842871 100644
 +if not hasattr(typing, 'Final'):
 +    Final = None # type: ignore
 diff --git a/tests/test_cleanup.py b/tests/test_cleanup.py
-index ceaeb9f3..e83e3dc1 100644
+index 8abc273a..e219468a 100644
 --- a/tests/test_cleanup.py
 +++ b/tests/test_cleanup.py
 @@ -1588,8 +1588,6 @@ class TestSR(unittest.TestCase):

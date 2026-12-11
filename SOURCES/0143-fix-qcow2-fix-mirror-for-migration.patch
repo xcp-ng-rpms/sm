@@ -1,4 +1,4 @@
-From 8f44ae18524c9261b744c90a43bea76f81d6c445 Mon Sep 17 00:00:00 2001
+From 5736cfbe2a228670a5b89d9490e2049d05fc8fd7 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Tue, 30 Sep 2025 10:45:17 +0200
 Subject: [PATCH] fix(qcow2): fix mirror for migration

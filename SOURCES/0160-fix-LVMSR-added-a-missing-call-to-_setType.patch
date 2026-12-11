@@ -1,4 +1,4 @@
-From 37901684dfe971c4b94659b67bf31c3f25e03a24 Mon Sep 17 00:00:00 2001
+From e5c301cc4b02e33f945cd4ba65c8b0743a5c2227 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Fri, 29 May 2026 16:02:29 +0200
 Subject: [PATCH] fix(LVMSR): added a missing call to _setType

@@ -1,4 +1,4 @@
-From 36e5ed28b450b67cf1581b4a84f808becea99111 Mon Sep 17 00:00:00 2001
+From 48a0e060849172030af88b923b783ecb8ea9094e Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Mon, 18 Aug 2025 14:30:18 +0200
 Subject: [PATCH] fix(linstorvolumemanager): robustify "usable size" getters

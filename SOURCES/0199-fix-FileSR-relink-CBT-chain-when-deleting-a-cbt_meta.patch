@@ -1,4 +1,4 @@
-From 657af8c65c6197ba76872a14fcac89668fa7db0f Mon Sep 17 00:00:00 2001
+From 37eb61bd0590e5a15a682145c466c126fdbc921e Mon Sep 17 00:00:00 2001
 From: Goulven Riou <goulven.riou@vates.tech>
 Date: Mon, 9 Nov 2026 15:26:33 +0100
 Subject: [PATCH] fix(FileSR): relink CBT chain when deleting a cbt_metadata

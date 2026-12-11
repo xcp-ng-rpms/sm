@@ -1,4 +1,4 @@
-From bc425e79199e631ba9395dde7f7e1bca9a1c54f7 Mon Sep 17 00:00:00 2001
+From 53d3d8b98343de3415b5fa307361ec5dd814f3b7 Mon Sep 17 00:00:00 2001
 From: Anthoine <anthoine.bourgeois@vates.tech>
 Date: Fri, 13 Nov 2026 14:00:50 +0100
 Subject: [PATCH] feat(qcow2util): Support Qcow2 subclusters (#170)

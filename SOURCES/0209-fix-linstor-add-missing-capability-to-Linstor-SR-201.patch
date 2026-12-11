@@ -1,0 +1,38 @@
+From 2a9e8ed6b7d8e0389dd0cfd02c908a968854ca21 Mon Sep 17 00:00:00 2001
+From: fred <frederic.zind@vates.tech>
+Date: Fri, 4 Dec 2026 22:54:57 +0100
+Subject: [PATCH] fix(linstor): add missing capability to Linstor SR (#201)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Linstor driver `CAPABILITIES` miss `VDI_RESET_ON_BOOT/2`
+
+This is related to previous work: #181.
+
+Signed-off-by: Frédéric Zind <frederic.zind@vates.tech>
+---
+ drivers/LinstorSR.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/LinstorSR.py b/drivers/LinstorSR.py
+index fd74cd45..397a9681 100755
+--- a/drivers/LinstorSR.py
++++ b/drivers/LinstorSR.py
+@@ -89,7 +89,7 @@ REDO_LOG_VOLUME_NAME = PERSISTENT_PREFIX + 'redo-log'
+ 
+ # ==============================================================================
+ 
+-# TODO: Supports 'VDI_INTRODUCE', 'VDI_RESET_ON_BOOT/2', 'SR_TRIM',
++# TODO: Supports 'VDI_INTRODUCE', 'SR_TRIM',
+ # 'VDI_CONFIG_CBT', 'SR_PROBE'
+ 
+ CAPABILITIES = [
+@@ -104,6 +104,7 @@ CAPABILITIES = [
+     'VDI_DEACTIVATE',
+     'VDI_CLONE',
+     'VDI_MIRROR',
++    'VDI_RESET_ON_BOOT/2',
+     'VDI_RESIZE',
+     'VDI_SNAPSHOT',
+     'VDI_GENERATE_CONFIG'

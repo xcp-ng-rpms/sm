@@ -1,4 +1,4 @@
-From 5935e2d4017178cd497446fb9199ceefe6c7ae11 Mon Sep 17 00:00:00 2001
+From 87e7119024af1f5b06f0032c715343b77e082961 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Fri, 5 Jun 2026 11:29:52 +0200
 Subject: [PATCH] fix(linstor): don't load VDIs during `VDI.deactivate` call

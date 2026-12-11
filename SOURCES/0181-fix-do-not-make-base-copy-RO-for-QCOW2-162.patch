@@ -1,4 +1,4 @@
-From 04fc0429566c2b66fcafa600bf6ad47e8fea0f1b Mon Sep 17 00:00:00 2001
+From 814f94a9d29ed681c9377a3905b21bce51fa22a1 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Thu, 3 Sep 2026 17:24:31 +0200
 Subject: [PATCH] fix: do not make base copy RO for QCOW2 (#162)

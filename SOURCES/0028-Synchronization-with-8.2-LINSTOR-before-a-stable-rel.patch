@@ -1,4 +1,4 @@
-From 9e20e59a806b70269b0f0df4f5861e7bc7b64a47 Mon Sep 17 00:00:00 2001
+From 24db878f7ff07ec200cb9a6aa66876760332bdcb Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Thu, 26 Sep 2024 18:53:04 +0200
 Subject: [PATCH] Synchronization with 8.2 LINSTOR before a stable release

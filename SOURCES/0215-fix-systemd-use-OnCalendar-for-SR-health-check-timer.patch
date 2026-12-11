@@ -1,0 +1,49 @@
+From 6cc2b18e89c06409b5656c795305fb4b91b5f0fa Mon Sep 17 00:00:00 2001
+From: Alexandre Sollier <github@kuruyia.net>
+Date: Tue, 8 Dec 2026 11:53:09 +0100
+Subject: [PATCH] fix(systemd): use `OnCalendar` for SR health check timer
+ (#216)
+
+The `sr_health_check` service is a systemd service that is periodically
+started through a timer and that runs a SR-specific health check
+routine. This service runs on all hosts of a pool.
+
+Currently, this timer is configured to run every 10 minutes via the
+`OnActiveSec=` and `OnUnitInactiveSec=` properties.
+In the version of systemd shipped by XCP-ng 8.3, a timer configured as
+such can unexpectedly stop firing if a `systemctl daemon-reload` happens
+right between the delay configured in `OnActiveSec=` and before the
+delay configured in `RandomizedDelaySec=`, and the associated service
+has never been activated before (such as after a reboot). A timer in
+this state needs to be manually restarted.
+
+This works around this issue by using the `OnCalendar=` property to
+instead configure the timer schedule. This uses the wall clock to figure
+out the next trigger time, instead of triggering relative to the
+previous run.
+
+The new timer schedule is configured to run every 10 minutes, which is
+close to the previous one.
+
+Signed-off-by: Alexandre Sollier <alexandre.sollier@vates.tech>
+---
+ systemd/sr_health_check.timer | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/systemd/sr_health_check.timer b/systemd/sr_health_check.timer
+index d5f5f59e..a7af81b2 100644
+--- a/systemd/sr_health_check.timer
++++ b/systemd/sr_health_check.timer
+@@ -4,10 +4,8 @@ Description=Period SR health check
+ [Timer]
+ # Jitter it a bit
+ RandomizedDelaySec=30
+-# Run 10 minutes after first activated...
+-OnActiveSec=600
+-# ...and at 10-minute intervals thereafter
+-OnUnitInactiveSec=600
++# Run every 10 minutes
++OnCalendar=*:0/10
+ 
+ [Install]
+ WantedBy=timers.target

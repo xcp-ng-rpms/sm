@@ -1,4 +1,4 @@
-From e47b598aca87b121a5d838ad1162c8ed6450e744 Mon Sep 17 00:00:00 2001
+From 822a3d663388547b9b85dbd0642adf9db5918f18 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Wed, 17 Sep 2025 16:23:21 +0200
 Subject: [PATCH] fix(linstorvhdutil): support missing session (#97)

@@ -1,4 +1,4 @@
-From 8b16d4611562328dbe41fe3b963873749f0330f7 Mon Sep 17 00:00:00 2001
+From 8820c970bff9e76e5997fefff293460c4aa64ac4 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Sun, 10 May 2026 19:15:56 +0200
 Subject: [PATCH] fix(LVMSR): scan with cbt_metadata

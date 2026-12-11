@@ -1,4 +1,4 @@
-From e96d91273abaf3e508e791d1be5236889003c9e7 Mon Sep 17 00:00:00 2001
+From 2a3677058ab2fd4cc24086c70a55ab2024a78380 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@gmail.com>
 Date: Thu, 23 Jun 2022 10:36:36 +0200
 Subject: [PATCH] Fix is_open call for many drivers (#25)

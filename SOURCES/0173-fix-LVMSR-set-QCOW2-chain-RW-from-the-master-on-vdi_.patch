@@ -1,4 +1,4 @@
-From 84dd1bc1040dd0473ea3b559d167db68681cc63d Mon Sep 17 00:00:00 2001
+From 371761e9f2aadda053371f309775227d1a861713 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Mon, 24 Aug 2026 15:33:00 +0200
 Subject: [PATCH] fix(LVMSR): set QCOW2 chain RW from the master on vdi_attach

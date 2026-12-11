@@ -1,0 +1,98 @@
+From 72546ece61d25fd61bf112cb1b4d179fb46e4298 Mon Sep 17 00:00:00 2001
+From: Olivier Lambert <olivier.lambert@vates.fr>
+Date: Sat, 5 Dec 2026 00:29:42 +0100
+Subject: [PATCH] fix(lvmcowutil): don't crash when LV disappears in getVDIInfo
+ (#204)
+
+getVDIInfo lists the LVs, reads the image headers, then walks the VDIs
+and drops the ones whose LV is gone by then. It walks `vdis.keys()`,
+which was a list in Python 2 but is a live view in Python 3: deleting
+an entry makes the next iteration raise "RuntimeError: dictionary
+changed size during iteration", so the case meant to be handled fails
+the whole call.
+
+This was seen on LVM SRs with CBT backups: `vdi_data_destroy` is not in
+OPS_EXCLUSIVE, it only takes the SR lock in load() to undo journals,
+then removes the LV of the snapshot. The removal can land while the GC
+(or an SR scan) is in getVDIInfo:
+
+  LV disappeared since last scan: <vdi-uuid>
+  gc: EXCEPTION <class 'RuntimeError'>, dictionary changed size during iteration
+
+The GC run then ends in error, and nothing restarts it before the next
+scan or VDI deletion.
+
+Walk a copy of the keys instead.
+
+Signed-off-by: Olivier Lambert <olivier.lambert@vates.tech>
+---
+ drivers/lvmcowutil.py    |  3 +--
+ tests/test_lvmcowutil.py | 45 ++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 46 insertions(+), 2 deletions(-)
+ create mode 100644 tests/test_lvmcowutil.py
+
+diff --git a/drivers/lvmcowutil.py b/drivers/lvmcowutil.py
+index df27b3a0..6bd68f82 100755
+--- a/drivers/lvmcowutil.py
++++ b/drivers/lvmcowutil.py
+@@ -297,8 +297,7 @@ class LvmCowUtil(object):
+             pattern = "%s*" % LV_PREFIX[vdi_type]
+             scan_result.update(getCowUtil(vdi_type).getAllInfoFromVG(pattern, cls.extractUuid, lvmCache.vgName))
+ 
+-        uuids = vdis.keys()
+-        for uuid in uuids:
++        for uuid in list(vdis):
+             vdi = vdis[uuid]
+             if VdiType.isCowImage(vdi.vdiType):
+                 if not scan_result.get(uuid):
+diff --git a/tests/test_lvmcowutil.py b/tests/test_lvmcowutil.py
+new file mode 100644
+index 00000000..4c18436b
+--- /dev/null
++++ b/tests/test_lvmcowutil.py
+@@ -0,0 +1,45 @@
++import unittest
++import unittest.mock as mock
++
++from cowutil import CowImageInfo
++from lvmcache import LVInfo, LVMCache
++from lvmcowutil import LvmCowUtil
++
++
++@mock.patch("lvmcowutil.getCowUtil")
++class TestGetVDIInfo(unittest.TestCase):
++    def make_cache(self, lv_exists):
++        cache = mock.create_autospec(LVMCache, instance=True)
++        cache.vgName = "VG_XenStorage-sr"
++        cache.getLVInfo.return_value = {
++            name: LVInfo(name) for name in ("QCOW2-a", "QCOW2-b", "VHD-c")
++        }
++        cache.checkLV.return_value = lv_exists
++        return cache
++
++    def test_lv_disappeared_during_scan(self, getCowUtil):
++        # No image info for "b": its LV was removed after the LV listing.
++        getCowUtil.return_value.getAllInfoFromVG.return_value = {
++            "a": CowImageInfo("a"),
++            "c": CowImageInfo("c"),
++        }
++        cache = self.make_cache(lv_exists=False)
++
++        vdis = LvmCowUtil.getVDIInfo(cache)
++
++        self.assertEqual(sorted(vdis), ["a", "c"])
++        cache.refresh.assert_called_once_with()
++        cache.checkLV.assert_called_once_with("QCOW2-b")
++
++    def test_image_info_missing(self, getCowUtil):
++        getCowUtil.return_value.getAllInfoFromVG.return_value = {
++            "a": CowImageInfo("a"),
++            "c": CowImageInfo("c"),
++        }
++        cache = self.make_cache(lv_exists=True)
++
++        vdis = LvmCowUtil.getVDIInfo(cache)
++
++        self.assertEqual(sorted(vdis), ["a", "b", "c"])
++        self.assertTrue(vdis["b"].scanError)
++        self.assertFalse(vdis["a"].scanError)

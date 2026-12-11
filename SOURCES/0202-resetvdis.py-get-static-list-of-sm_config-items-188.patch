@@ -1,4 +1,4 @@
-From 8724dc39441190fc249c8a97c505450d198a0c33 Mon Sep 17 00:00:00 2001
+From 03a0549dc154270fff26e9871c5feca30de5661e Mon Sep 17 00:00:00 2001
 From: Anthoine <anthoine.bourgeois@vates.tech>
 Date: Mon, 9 Nov 2026 15:47:17 +0100
 Subject: [PATCH] resetvdis.py: get static list of sm_config items (#188)

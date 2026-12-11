@@ -1,4 +1,4 @@
-From 4a935ed46a3706be64bbedcb3dd37e43b2620589 Mon Sep 17 00:00:00 2001
+From cd762c2cb1b7398343d3089565b05bb2363e500c Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Wed, 6 May 2026 12:05:08 +0200
 Subject: [PATCH] fix(linstor): add backward compatibility for manager plugin

@@ -1,4 +1,4 @@
-From f1fbdfb040688fa664f7ac04e54867b3617ef30e Mon Sep 17 00:00:00 2001
+From 1786715bb35bdda8f1bf6d6bc9458ca1dcfd3581 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Sun, 19 Jul 2026 22:38:51 +0200
 Subject: [PATCH] refactor(FileSR): rename `_find_path_with_retries`

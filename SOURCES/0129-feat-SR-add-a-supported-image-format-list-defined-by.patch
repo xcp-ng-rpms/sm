@@ -1,4 +1,4 @@
-From bd8299f2a876f2cead9ef1de6ca9a9051a49c76e Mon Sep 17 00:00:00 2001
+From a88e44780c8fcd376fd2cc829f77f6ec6cd69d8a Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Thu, 21 May 2026 18:04:04 +0200
 Subject: [PATCH] feat(SR): add a supported image format list defined by

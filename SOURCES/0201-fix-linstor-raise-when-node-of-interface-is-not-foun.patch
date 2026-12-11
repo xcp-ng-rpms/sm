@@ -1,4 +1,4 @@
-From eba9e0ecd4a6ddb076f57829609d7bea2bc5b980 Mon Sep 17 00:00:00 2001
+From 138ba303bc5852dc9a3a4d657db134f1a73c8147 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Tue, 27 Oct 2026 17:20:01 +0100
 Subject: [PATCH] fix(linstor): raise when node of interface is not found

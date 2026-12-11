@@ -1,4 +1,4 @@
-From 663498a79606550712302aa2f0fdd3a3cdf52bcd Mon Sep 17 00:00:00 2001
+From d9ac0e67afb65958e6f9150733cb1cf1db461021 Mon Sep 17 00:00:00 2001
 From: Alexandre Sollier <github@kuruyia.net>
 Date: Fri, 18 Sep 2026 10:00:07 +0200
 Subject: [PATCH] fix(cleanup): handle interrupted QCOW2 leaf-coalesce (#163)
@@ -18,7 +18,7 @@ Signed-off-by: Alexandre Sollier <alexandre.sollier@vates.tech>
  1 file changed, 18 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 0860e0ef..e0d376d4 100755
+index 02476b9b..a743b80e 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -33,6 +33,7 @@ import base64
@@ -29,7 +29,7 @@ index 0860e0ef..e0d376d4 100755
  
  import XenAPI # pylint: disable=import-error
  import util
-@@ -3217,18 +3218,28 @@ class FileSR(SR):
+@@ -3228,18 +3229,28 @@ class FileSR(SR):
      @override
      def _handleInterruptedCoalesceLeaf(self) -> None:
          entries = self.journaler.getAll(VDI.JRN_LEAF)

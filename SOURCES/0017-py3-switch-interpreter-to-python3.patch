@@ -1,4 +1,4 @@
-From 8b4823b34f66f30327a56a873ba185269684ea4b Mon Sep 17 00:00:00 2001
+From e947b01a3926cc5592a3cec5f37cf9b2cf9c49bc Mon Sep 17 00:00:00 2001
 From: Yann Dirson <yann.dirson@vates.fr>
 Date: Mon, 27 Mar 2023 15:30:46 +0200
 Subject: [PATCH] py3: switch interpreter to python3

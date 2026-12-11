@@ -1,4 +1,4 @@
-From f60e4c5781579b57b5d91b7c29b46e6968ff2bd1 Mon Sep 17 00:00:00 2001
+From fcf0c974ba28979bce7b521ff62750af324a7332 Mon Sep 17 00:00:00 2001
 From: Millefeuille <mathieu.labourier@vates.tech>
 Date: Mon, 21 Sep 2026 12:00:09 +0200
 Subject: [PATCH] feat(linstor): handle ENODATA errors with linstor VDIs (#148)
@@ -23,7 +23,7 @@ Signed-off-by: Mathieu Labourier <mathieu.labourier@vates.tech>
  2 files changed, 16 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/blktap2.py b/drivers/blktap2.py
-index 8bd262bf..949d6dc1 100755
+index 3053a41f..d890c238 100755
 --- a/drivers/blktap2.py
 +++ b/drivers/blktap2.py
 @@ -439,10 +439,15 @@ class TapCtl(object):

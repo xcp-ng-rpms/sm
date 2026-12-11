@@ -1,4 +1,4 @@
-From 0c0033c0c1112032a8457b58a8d53ad9ce1220a9 Mon Sep 17 00:00:00 2001
+From 309c7687c2ddf0b1c9eebfcfb66a4e1e48708bfe Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Fri, 13 Dec 2024 12:16:43 +0100
 Subject: [PATCH] feat(VdiType): add an helper to test cow images
@@ -516,10 +516,10 @@ index 484d68f3..e53d1ea3 100755
          elif 'VDI_CONFIG_CBT' not in util.sr_get_capability(
                  self.sr.uuid, session=self.sr.session):
 diff --git a/drivers/blktap2.py b/drivers/blktap2.py
-index 1df961ef..b13d83b7 100755
+index bc8bb3b3..4ea58c29 100755
 --- a/drivers/blktap2.py
 +++ b/drivers/blktap2.py
-@@ -1716,13 +1716,13 @@ class VDI(object):
+@@ -1739,13 +1739,13 @@ class VDI(object):
              # This is a fix for CA-155766
              if hasattr(self.target.vdi.sr, 'DRIVER_TYPE') and \
                 self.target.vdi.sr.DRIVER_TYPE == 'lvhd' and \
@@ -535,7 +535,7 @@ index 1df961ef..b13d83b7 100755
                  session = self.target.vdi.session
                  vdi_ref = session.xenapi.VDI.get_by_uuid(vdi_uuid)
                  # pylint: disable=used-before-assignment
-@@ -1737,7 +1737,7 @@ class VDI(object):
+@@ -1760,7 +1760,7 @@ class VDI(object):
  
              if hasattr(self.target.vdi.sr, 'DRIVER_TYPE') and \
                 self.target.vdi.sr.DRIVER_TYPE == 'lvhd' and \
@@ -545,7 +545,7 @@ index 1df961ef..b13d83b7 100755
          except:
              util.SMlog("Exception in activate/attach")
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index e8b30c65..dbf5ea38 100755
+index 2872f583..cb9289e9 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -51,7 +51,7 @@ from lvmanager import LVActivator
@@ -842,7 +842,7 @@ index e8b30c65..dbf5ea38 100755
              return 0
          size_coalesced = LinstorVhdUtil.compute_volume_size(
              self._getCoalescedSizeData(), self.vdi_type
-@@ -2745,7 +2732,7 @@ class SR(object):
+@@ -2756,7 +2743,7 @@ class SR(object):
          # garbage
  
          # update the VDI record
@@ -851,7 +851,7 @@ index e8b30c65..dbf5ea38 100755
              vdi.parent.setConfig(VDI.DB_VDI_TYPE, VdiType.RAW)
          vdi.parent.delConfig(VDI.DB_VHD_BLOCKS)
          util.fistpoint.activate("LVHDRT_coaleaf_after_vdirec", self.uuid)
-@@ -2779,7 +2766,7 @@ class SR(object):
+@@ -2790,7 +2777,7 @@ class SR(object):
          self._updateSlavesOnResize(parent)
  
      def _calcExtraSpaceNeeded(self, child, parent) -> int:
@@ -860,7 +860,7 @@ index e8b30c65..dbf5ea38 100755
          extra = child.getSizeVHD() - parent.getSizeVHD()
          if extra < 0:
              extra = 0
-@@ -2862,7 +2849,7 @@ class FileSR(SR):
+@@ -2873,7 +2860,7 @@ class FileSR(SR):
              vdi = self.getVDI(uuid)
              if not vdi:
                  self.logFilter.logNewVDI(uuid)
@@ -869,7 +869,7 @@ index e8b30c65..dbf5ea38 100755
                  self.vdis[uuid] = vdi
              vdi.load(vhdInfo)
          uuidsPresent = list(vhds.keys())
-@@ -2873,7 +2860,7 @@ class FileSR(SR):
+@@ -2884,7 +2871,7 @@ class FileSR(SR):
              vdi = self.getVDI(uuid)
              if not vdi:
                  self.logFilter.logNewVDI(uuid)
@@ -878,7 +878,7 @@ index e8b30c65..dbf5ea38 100755
                  self.vdis[uuid] = vdi
          self._removeStaleVDIs(uuidsPresent)
          self._buildTree(force)
-@@ -3124,7 +3111,7 @@ class LVHDSR(SR):
+@@ -3135,7 +3122,7 @@ class LVHDSR(SR):
      @override
      def needUpdateBlockInfo(self) -> bool:
          for vdi in self.vdis.values():
@@ -887,7 +887,7 @@ index e8b30c65..dbf5ea38 100755
                  continue
              if not vdi.getConfig(vdi.DB_VHD_BLOCKS):
                  return True
-@@ -3134,7 +3121,7 @@ class LVHDSR(SR):
+@@ -3145,7 +3132,7 @@ class LVHDSR(SR):
      def updateBlockInfo(self) -> None:
          numUpdated = 0
          for vdi in self.vdis.values():
@@ -896,7 +896,7 @@ index e8b30c65..dbf5ea38 100755
                  continue
              if not vdi.getConfig(vdi.DB_VHD_BLOCKS):
                  vdi.updateBlockInfo()
-@@ -3153,8 +3140,7 @@ class LVHDSR(SR):
+@@ -3164,8 +3151,7 @@ class LVHDSR(SR):
              vdi = self.getVDI(uuid)
              if not vdi:
                  self.logFilter.logNewVDI(uuid)
@@ -906,7 +906,7 @@ index e8b30c65..dbf5ea38 100755
                  self.vdis[uuid] = vdi
              vdi.load(vdiInfo)
          self._removeStaleVDIs(vdis.keys())
-@@ -3194,7 +3180,7 @@ class LVHDSR(SR):
+@@ -3205,7 +3191,7 @@ class LVHDSR(SR):
          we'll need to resize the parent, which can take a while due to zeroing
          out of the extended portion of the LV. Do it before pausing the child
          to avoid a protracted downtime"""
@@ -915,7 +915,7 @@ index e8b30c65..dbf5ea38 100755
              self.lvmCache.setReadonly(vdi.parent.fileName, False)
              vdi.parent._increaseSizeVirt(vdi.sizeVirt)
  
-@@ -3436,7 +3422,7 @@ class LinstorSR(SR):
+@@ -3447,7 +3433,7 @@ class LinstorSR(SR):
              vdi = self.getVDI(uuid)
              if not vdi:
                  self.logFilter.logNewVDI(uuid)
@@ -924,7 +924,7 @@ index e8b30c65..dbf5ea38 100755
                  self.vdis[uuid] = vdi
              if vdiInfo:
                  vdi.load(vdiInfo)
-@@ -3541,7 +3527,7 @@ class LinstorSR(SR):
+@@ -3552,7 +3538,7 @@ class LinstorSR(SR):
                      continue
  
                  vdi_type = volume_metadata.get(VDI_TYPE_TAG)
@@ -991,7 +991,7 @@ index 8e05ab73..159f6c2b 100644
  # TODO: Use StrEnum in python 3.11.
  class VdiTypeExtension(object):
 diff --git a/tests/test_cleanup.py b/tests/test_cleanup.py
-index e83e3dc1..f87c0e28 100644
+index e219468a..10449949 100644
 --- a/tests/test_cleanup.py
 +++ b/tests/test_cleanup.py
 @@ -24,6 +24,7 @@ from util import SMException
@@ -1115,7 +1115,7 @@ index e83e3dc1..f87c0e28 100644
          mock_journaler.get.return_value = None
  
          mock_vhdutil.getParent.return_value = vdis['parent'].path
-@@ -1886,6 +1887,7 @@ class TestSR(unittest.TestCase):
+@@ -1961,6 +1962,7 @@ class TestSR(unittest.TestCase):
          parent_uuid = str(uuid.uuid4())
          mock_parent = mock.MagicMock()
          mock_parent.uuid = parent_uuid
@@ -1123,7 +1123,7 @@ index e83e3dc1..f87c0e28 100644
          mock_parent.parent = None
          mock_parent.raw = False
          mock_parent.getSizeVHD.return_value = 10 * MEGA
-@@ -1893,6 +1895,7 @@ class TestSR(unittest.TestCase):
+@@ -1968,6 +1970,7 @@ class TestSR(unittest.TestCase):
          vdi_uuid = str(uuid.uuid4())
          mock_vdi = mock.MagicMock()
          mock_vdi.uuid = vdi_uuid
@@ -1131,7 +1131,7 @@ index e83e3dc1..f87c0e28 100644
          mock_vdi.getSizeVHD.return_value = 10 * MEGA
          mock_vdi.parent = mock_parent
  
-@@ -1906,6 +1909,7 @@ class TestSR(unittest.TestCase):
+@@ -1981,6 +1984,7 @@ class TestSR(unittest.TestCase):
          parent_uuid = str(uuid.uuid4())
          mock_parent = mock.MagicMock()
          mock_parent.uuid = parent_uuid
@@ -1139,7 +1139,7 @@ index e83e3dc1..f87c0e28 100644
          mock_parent.parent = mock.MagicMock()
          mock_parent.raw = False
          mock_parent.getSizeVHD.return_value = 10 * MEGA
-@@ -1913,6 +1917,7 @@ class TestSR(unittest.TestCase):
+@@ -1988,6 +1992,7 @@ class TestSR(unittest.TestCase):
          vdi_uuid = str(uuid.uuid4())
          mock_vdi = mock.MagicMock()
          mock_vdi.uuid = vdi_uuid

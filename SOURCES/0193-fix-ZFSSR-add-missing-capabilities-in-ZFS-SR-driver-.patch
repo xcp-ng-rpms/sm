@@ -1,4 +1,4 @@
-From 832168d577699678bea2b033fb3880471eed9db5 Mon Sep 17 00:00:00 2001
+From 4d4b3b0f713ed56caddda1ab5eae04e4f1026fc6 Mon Sep 17 00:00:00 2001
 From: fred <frederic.zind@vates.tech>
 Date: Fri, 16 Oct 2026 00:15:41 +0200
 Subject: [PATCH] fix(ZFSSR): add missing capabilities in ZFS SR driver (#181)

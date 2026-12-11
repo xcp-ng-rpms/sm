@@ -1,4 +1,4 @@
-From 927b9254eca564dbb0870ebf71187a5fa80a3554 Mon Sep 17 00:00:00 2001
+From 1d4e06e8d392ef0de14b1b4fa02b384913f0e5bd Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Wed, 29 Apr 2026 19:16:36 +0200
 Subject: [PATCH] fix(cleanup): online coalesce would crash
@@ -15,7 +15,7 @@ Signed-off-by: Damien Thenot <damien.thenot@vates.tech>
  1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 9a7e2c6f..6a7f5f17 100755
+index 1ddd43fb..94ad414e 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -859,8 +859,6 @@ class VDI(object):

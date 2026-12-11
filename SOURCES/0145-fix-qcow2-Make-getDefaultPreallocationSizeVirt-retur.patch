@@ -1,4 +1,4 @@
-From 58ad7f4f73acbd7d6fc4c7c70b8a58b58f6836c6 Mon Sep 17 00:00:00 2001
+From faf8220b04bbacfb55ff358108652d25d1f0c752 Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Mon, 6 Oct 2025 17:07:11 +0200
 Subject: [PATCH] fix(qcow2): Make getDefaultPreallocationSizeVirt return

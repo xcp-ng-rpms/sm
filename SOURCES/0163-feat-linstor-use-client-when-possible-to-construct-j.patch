@@ -1,4 +1,4 @@
-From 429a7c3db4ffa0014acc49d37bf2b9def2a03fe3 Mon Sep 17 00:00:00 2001
+From d2a0b212dde7b020b8346841748c7eaf7dc0a2c1 Mon Sep 17 00:00:00 2001
 From: Alexandre Sollier <github@kuruyia.net>
 Date: Fri, 19 Jun 2026 15:59:47 +0200
 Subject: [PATCH] feat(linstor): use client when possible to construct
@@ -42,10 +42,10 @@ index 39ac083d..9ac4de88 100755
          return self._journaler
  
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index ea8903ff..27583d39 100755
+index f6e56f93..f6d9529a 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
-@@ -3627,6 +3627,7 @@ class LinstorSR(SR):
+@@ -3638,6 +3638,7 @@ class LinstorSR(SR):
                  assert self.sr, "Cannot use `LinstorProxy` without valid `LinstorVolumeManager` instance"
                  return getattr(self.sr._linstor, attr)
  
@@ -53,7 +53,7 @@ index ea8903ff..27583d39 100755
          self._linstor_proxy = LinstorProxy(self)
          self._reloadLinstor(journaler_only=True)
  
-@@ -3676,17 +3677,19 @@ class LinstorSR(SR):
+@@ -3687,17 +3688,19 @@ class LinstorSR(SR):
          group_name = dconf['group-name']
  
          controller_uri = get_controller_uri()

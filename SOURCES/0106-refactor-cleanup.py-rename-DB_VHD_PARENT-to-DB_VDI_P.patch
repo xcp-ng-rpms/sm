@@ -1,4 +1,4 @@
-From 1450d8ef45a51734f5838cd211d1187dd1507f82 Mon Sep 17 00:00:00 2001
+From 5067c37a18a3741840d9ced4a4be98701203b964 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Thu, 19 Dec 2024 15:19:15 +0100
 Subject: [PATCH] refactor(cleanup.py): rename DB_VHD_PARENT to DB_VDI_PARENT
@@ -9,7 +9,7 @@ Signed-off-by: Ronan Abhamon <ronan.abhamon@vates.fr>
  1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index dbf5ea38..25f6c8a0 100755
+index cb9289e9..a98ba9d3 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -505,7 +505,7 @@ class VDI(object):
@@ -57,7 +57,7 @@ index dbf5ea38..25f6c8a0 100755
              Util.log("Updated the vhd-parent field for child %s with %s" % \
                       (self.uuid, self.parentUuid))
          except:
-@@ -2747,7 +2747,7 @@ class SR(object):
+@@ -2758,7 +2758,7 @@ class SR(object):
          vdi.parent = None
  
          if parent.parent is None:
@@ -66,7 +66,7 @@ index dbf5ea38..25f6c8a0 100755
  
          extraSpace = self._calcExtraSpaceNeeded(vdi, parent)
          freeSpace = self.getFreeSpace()
-@@ -3038,7 +3038,7 @@ class FileSR(SR):
+@@ -3049,7 +3049,7 @@ class FileSR(SR):
              Util.log("Renaming child back to %s" % childUuid)
              child.rename(childUuid)
              Util.log("Updating the VDI record")
@@ -75,7 +75,7 @@ index dbf5ea38..25f6c8a0 100755
              child.setConfig(VDI.DB_VDI_TYPE, VdiType.VHD)
              util.fistpoint.activate("LVHDRT_coaleaf_undo_after_rename2", self.uuid)
  
-@@ -3260,7 +3260,7 @@ class LVHDSR(SR):
+@@ -3271,7 +3271,7 @@ class LVHDSR(SR):
              Util.log("Renaming child back to %s" % childUuid)
              child.rename(childUuid)
              Util.log("Updating the VDI record")
@@ -84,7 +84,7 @@ index dbf5ea38..25f6c8a0 100755
              child.setConfig(VDI.DB_VDI_TYPE, VdiType.VHD)
              util.fistpoint.activate("LVHDRT_coaleaf_undo_after_rename2", self.uuid)
  
-@@ -3626,7 +3626,7 @@ class LinstorSR(SR):
+@@ -3637,7 +3637,7 @@ class LinstorSR(SR):
              Util.log('Renaming child back to {}'.format(childUuid))
              child.rename(childUuid)
              Util.log('Updating the VDI record')

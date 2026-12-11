@@ -1,4 +1,4 @@
-From f0ed6726fac04a4034475db4b8c906d22ea981b6 Mon Sep 17 00:00:00 2001
+From abb6c39d1d2c8090b9c2d84f515650c00518b3b3 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Fri, 30 Jun 2023 12:41:43 +0200
 Subject: [PATCH] feat(LinstorSR): is now compatible with python 3
@@ -88,10 +88,10 @@ index 52d5c26e..1c9bd54a 100755
                  str(device_size)
              ]
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 3f5d6ae1..803f12a7 100755
+index aad0e609..6e96409b 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
-@@ -3515,7 +3515,7 @@ class LinstorSR(SR):
+@@ -3526,7 +3526,7 @@ class LinstorSR(SR):
      def _checkSlaves(self, vdi):
          try:
              all_openers = self._linstor.get_volume_openers(vdi.uuid)
@@ -286,7 +286,7 @@ index 5e5bcd51..dbca3b41 100755
          try:
              if not force:
 diff --git a/drivers/util.py b/drivers/util.py
-index 011f849d..4fa27a1c 100755
+index 17d85a9f..ae337459 100755
 --- a/drivers/util.py
 +++ b/drivers/util.py
 @@ -757,7 +757,7 @@ def get_this_host_address(session):

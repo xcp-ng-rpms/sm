@@ -1,4 +1,4 @@
-From dc80e37fbbe108497bc7137ed489c9dd7441c22f Mon Sep 17 00:00:00 2001
+From 0875e9eca1690985ddce045ce06f454e6f344eac Mon Sep 17 00:00:00 2001
 From: Damien Thenot <damien.thenot@vates.tech>
 Date: Thu, 9 Jan 2025 17:41:32 +0100
 Subject: [PATCH] Fix filter to reject other device types (#77)

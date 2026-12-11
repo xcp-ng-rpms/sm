@@ -1,4 +1,4 @@
-From 5317ee702f4d36087997a8b10e6fe5b979273554 Mon Sep 17 00:00:00 2001
+From 4c7e2b32d52beb58276b21568b24e3e1fddacf59 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Thu, 19 Dec 2024 15:28:50 +0100
 Subject: [PATCH] refactor(cleanup.py): rename getVHDBlocks to getVDIBlocks
@@ -9,7 +9,7 @@ Signed-off-by: Ronan Abhamon <ronan.abhamon@vates.fr>
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 29294d82..68f23ef3 100755
+index 136db00a..6fe1220e 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -654,7 +654,7 @@ class VDI(object):

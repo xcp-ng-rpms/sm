@@ -1,4 +1,4 @@
-From 6ead64658ad41fc7976022b198acf8e4c7eb10db Mon Sep 17 00:00:00 2001
+From ab45c867ca03307afd5bcd1b828e546fbb83454b Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Fri, 20 Dec 2024 15:44:14 +0100
 Subject: [PATCH] refactor(cleanup.py): rename "*coalesceVHD" helpers to
@@ -10,7 +10,7 @@ Signed-off-by: Ronan Abhamon <ronan.abhamon@vates.fr>
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 5c0c8a6c..dd2eb696 100755
+index f47c84a2..f9c508ea 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -837,7 +837,7 @@ class VDI(object):
@@ -48,7 +48,7 @@ index 5c0c8a6c..dd2eb696 100755
                      self.sr.uuid, abortTest, VDI.POLL_INTERVAL, timeOut)
          except:
              #exception at this phase could indicate a failure in vhd coalesce
-@@ -2713,7 +2713,7 @@ class SR(object):
+@@ -2724,7 +2724,7 @@ class SR(object):
          if vdi.getConfig(vdi.DB_LEAFCLSC) == vdi.LEAFCLSC_FORCE:
              Util.log("Leaf-coalesce forced, will not use timeout")
              timeout = 0

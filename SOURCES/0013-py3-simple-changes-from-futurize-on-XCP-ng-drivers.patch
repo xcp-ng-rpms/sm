@@ -1,4 +1,4 @@
-From 41b17eb2f4fdd24206577f5b2ad712972f08d20e Mon Sep 17 00:00:00 2001
+From 1807f53eb5d07ed319857698f591ab12dcc0246f Mon Sep 17 00:00:00 2001
 From: Yann Dirson <yann.dirson@vates.fr>
 Date: Wed, 8 Mar 2023 10:13:18 +0100
 Subject: [PATCH] py3: simple changes from futurize on XCP-ng drivers
@@ -257,10 +257,10 @@ index 504e8503..05a42640 100755
              if inst.code != errno.ENOENT:
                  raise xs_errors.SROSError(114, "Failed to remove MooseFS mount point")
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 1c91a174..2bec0b3a 100755
+index 1c4e5f31..1bea56c0 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
-@@ -3138,7 +3138,7 @@ class LinstorSR(SR):
+@@ -3149,7 +3149,7 @@ class LinstorSR(SR):
  
      def scan(self, force=False):
          all_vdi_info = self._scan(force)
@@ -269,7 +269,7 @@ index 1c91a174..2bec0b3a 100755
              # When vdiInfo is None, the VDI is RAW.
              vdi = self.getVDI(uuid)
              if not vdi:
-@@ -3182,7 +3182,7 @@ class LinstorSR(SR):
+@@ -3193,7 +3193,7 @@ class LinstorSR(SR):
              error = False
              try:
                  all_vdi_info = self._load_vdi_info()
@@ -278,7 +278,7 @@ index 1c91a174..2bec0b3a 100755
                      if vdiInfo and vdiInfo.error:
                          error = True
                          break
-@@ -3247,7 +3247,7 @@ class LinstorSR(SR):
+@@ -3258,7 +3258,7 @@ class LinstorSR(SR):
  
      def _handleInterruptedCoalesceLeaf(self):
          entries = self.journaler.get_all(VDI.JRN_LEAF)

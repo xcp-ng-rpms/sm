@@ -1,4 +1,4 @@
-From 7ee0b90f9bcaab58b82f50c2c5772ae64eb22d02 Mon Sep 17 00:00:00 2001
+From 0929b899496707933e7bdfed3d47191bfdca4f5b Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Wed, 8 Oct 2025 22:14:30 +0200
 Subject: [PATCH] feat(LinstorSR): prohibit QCOW2

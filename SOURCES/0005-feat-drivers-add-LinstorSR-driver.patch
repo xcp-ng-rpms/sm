@@ -1,4 +1,4 @@
-From 1104deb5a3e14b8a97b951d2e7575200e799b7fb Mon Sep 17 00:00:00 2001
+From fcda2a2f2a1f8edb964589b522ffc279e1c46e7a Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Mon, 16 Mar 2020 15:39:44 +0100
 Subject: [PATCH] feat(drivers): add LinstorSR driver
@@ -2291,7 +2291,7 @@ index c7de5c0d..a2dea049 100755
 +        </code>
  </SM-errorcodes>
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 5d593850..deaf4d3c 100755
+index 9f15c3ae..2683c37f 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -46,10 +46,19 @@ import xs_errors
@@ -2468,7 +2468,7 @@ index 5d593850..deaf4d3c 100755
          raise util.SMException("SR type %s not recognized" % type)
      getInstance = staticmethod(getInstance)
  
-@@ -2985,6 +3115,232 @@ class LVHDSR(SR):
+@@ -2996,6 +3126,232 @@ class LVHDSR(SR):
                  vdi.fileName, vdi.uuid, slaves)
  
  
@@ -2701,7 +2701,7 @@ index 5d593850..deaf4d3c 100755
  ################################################################################
  #
  #  Helpers
-@@ -3026,7 +3382,9 @@ def normalizeType(type):
+@@ -3037,7 +3393,9 @@ def normalizeType(type):
          "xfs", "zfs"
      ]:
          type = SR.TYPE_FILE
@@ -5131,7 +5131,7 @@ index a84fb149..b225be0c 100755
      def _is_snap_paused(self):
          vdi_ref = self.session.xenapi.VDI.get_by_uuid(self.vdi_uuid)
 diff --git a/drivers/util.py b/drivers/util.py
-index f7aa4357..3c388a4b 100755
+index ed8e8f1a..64a4ac8c 100755
 --- a/drivers/util.py
 +++ b/drivers/util.py
 @@ -700,10 +700,35 @@ def get_this_host():
@@ -5173,7 +5173,7 @@ index f7aa4357..3c388a4b 100755
  
  
  def get_localhost_ref(session):
-@@ -1559,13 +1584,21 @@ def get_connected_sockets(pid):
+@@ -1560,13 +1585,21 @@ def get_connected_sockets(pid):
      return sockets
  
  

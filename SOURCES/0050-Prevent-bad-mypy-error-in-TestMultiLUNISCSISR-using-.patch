@@ -1,4 +1,4 @@
-From b0ead8168ecabb20d39de9536bd59c86bb27c81b Mon Sep 17 00:00:00 2001
+From 5f1b85711e9cc40ce10ca7020e1f12b0baa104e0 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Wed, 16 Oct 2024 15:13:52 +0200
 Subject: [PATCH] Prevent bad mypy error in TestMultiLUNISCSISR using

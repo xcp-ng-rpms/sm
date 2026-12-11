@@ -1,4 +1,4 @@
-From 9c022866017e9cdf6e5be9798af3018bef469730 Mon Sep 17 00:00:00 2001
+From 77b3eb3d52806d210d599f6d3e4c9d7b02b21bf2 Mon Sep 17 00:00:00 2001
 From: Ythogtha <yth@ythogtha.org>
 Date: Thu, 15 Oct 2026 22:51:14 +0200
 Subject: [PATCH] fix(linstor) wrong handling of timeout on LINSTOR HA HTTP
@@ -91,7 +91,7 @@ index 4b81e532..2e4d3f06 100755
  
              util.SMlog('Create symlink: {} -> {}'.format(self.path, nbd_path))
 diff --git a/drivers/util.py b/drivers/util.py
-index 1b6f3836..4e939e18 100755
+index 97868d21..3b16f423 100755
 --- a/drivers/util.py
 +++ b/drivers/util.py
 @@ -1068,10 +1068,6 @@ def test_SCSIid(session, sr_uuid, SCSIid):

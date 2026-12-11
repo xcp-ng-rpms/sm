@@ -1,4 +1,4 @@
-From a8cf2bf130dcfb2006dce8bfa7323e900d5bf2b0 Mon Sep 17 00:00:00 2001
+From 9932fef01e613dc248df0880defeb87ed3c009f1 Mon Sep 17 00:00:00 2001
 From: Goulven Riou <goulven.riou@vates.tech>
 Date: Fri, 11 Sep 2026 14:20:12 +0200
 Subject: [PATCH] fix(LVMSR): correct CBT log deletion on slave (#164)

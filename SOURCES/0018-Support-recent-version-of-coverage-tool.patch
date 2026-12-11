@@ -1,4 +1,4 @@
-From 4288b6c5b1299805181fc7ad71eb39171a5d1063 Mon Sep 17 00:00:00 2001
+From f44ef9082d452fb2d9ac1b3e56633525b878db03 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.fr>
 Date: Thu, 4 May 2023 10:24:22 +0200
 Subject: [PATCH] Support recent version of coverage tool (coverage 7.2.5)

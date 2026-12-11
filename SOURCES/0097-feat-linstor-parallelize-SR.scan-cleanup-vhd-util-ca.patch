@@ -1,4 +1,4 @@
-From 61f470cfdc0637761ce544c0eb56d42aa796900e Mon Sep 17 00:00:00 2001
+From 2ebc89fcd3aaa2a9f9b9b61ffd34245b122e95e7 Mon Sep 17 00:00:00 2001
 From: Ronan Abhamon <ronan.abhamon@vates.tech>
 Date: Mon, 9 Feb 2026 15:44:11 +0100
 Subject: [PATCH] feat(linstor): parallelize SR.scan/cleanup (vhd-util calls)
@@ -204,7 +204,7 @@ index 101123c6..60ec171a 100755
  
      def _update_device_name(self, device_name):
 diff --git a/drivers/cleanup.py b/drivers/cleanup.py
-index 7e6f1e77..e4deb0ad 100755
+index c22ef0aa..a857246e 100755
 --- a/drivers/cleanup.py
 +++ b/drivers/cleanup.py
 @@ -54,7 +54,7 @@ from time import monotonic as _time
@@ -216,7 +216,7 @@ index 7e6f1e77..e4deb0ad 100755
      from linstorvolumemanager import get_controller_uri
      from linstorvolumemanager import LinstorVolumeManager
      from linstorvolumemanager import LinstorVolumeManagerError
-@@ -3501,12 +3501,18 @@ class LinstorSR(SR):
+@@ -3512,12 +3512,18 @@ class LinstorSR(SR):
          raise util.SMException('Scan error')
  
      def _load_vdi_info(self):
@@ -238,7 +238,7 @@ index 7e6f1e77..e4deb0ad 100755
          for vdi_uuid, volume_info in all_volume_info.items():
              try:
                  volume_metadata = volumes_metadata[vdi_uuid]
-@@ -3534,34 +3540,26 @@ class LinstorSR(SR):
+@@ -3545,34 +3551,26 @@ class LinstorSR(SR):
                      continue
  
                  vdi_type = volume_metadata.get(VDI_TYPE_TAG)
@@ -429,7 +429,7 @@ index 7874f405..c2652068 100755
      def group_name(self):
          """
 diff --git a/drivers/util.py b/drivers/util.py
-index 961a7a9a..399747a1 100755
+index 50b60de9..9f98150c 100755
 --- a/drivers/util.py
 +++ b/drivers/util.py
 @@ -26,7 +26,9 @@ import signal

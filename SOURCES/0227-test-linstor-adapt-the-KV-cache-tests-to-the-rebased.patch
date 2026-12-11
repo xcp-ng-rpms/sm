@@ -1,0 +1,56 @@
+From ff3b21b7029760b4a282876d7e8c83283f0cf9a3 Mon Sep 17 00:00:00 2001
+From: Damien Thenot <damien.thenot@vates.tech>
+Date: Fri, 11 Dec 2026 17:51:55 +0100
+Subject: [PATCH] test(linstor): adapt the KV cache tests to the rebased base
+
+Three tests broke with upstream changes:
+- `mark_volume_for_deletion` (#161, e4cfed14) replaces the direct
+  `update_volume_uuid` to `DELETED_<uuid>` in the clone undo;
+- a counter in the deletion prefix (#161, a4a846e5) names the volume
+  `DELETED_0_<uuid>`;
+- `_coalesce` untags the relinking leaves (#198, 849a574f), so the
+  mocked parent must return a list from `getAllLeaves`.
+
+Signed-off-by: Damien Thenot <damien.thenot@vates.tech>
+---
+ tests/test_LinstorSR.py       | 2 +-
+ tests/test_cleanup_linstor.py | 1 +
+ tests/test_linstorcowutil.py  | 2 +-
+ 3 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/tests/test_LinstorSR.py b/tests/test_LinstorSR.py
+index 783a6c24..a7c07ed4 100644
+--- a/tests/test_LinstorSR.py
++++ b/tests/test_LinstorSR.py
+@@ -55,5 +55,5 @@ class TestUndoClone(unittest.TestCase):
+         self.undo_clone()
+ 
+         invalidate = self.index(mock.call.linstor.invalidate_volume_image_info(VDI_UUID))
+-        rename = self.index(mock.call.linstor.update_volume_uuid(VDI_UUID, 'DELETED_' + VDI_UUID, force=True))
++        rename = self.index(mock.call.linstor.mark_volume_for_deletion(VDI_UUID, force=True))
+         self.assertLess(invalidate, rename)
+diff --git a/tests/test_cleanup_linstor.py b/tests/test_cleanup_linstor.py
+index 3b8ebb2c..7dbcba5e 100644
+--- a/tests/test_cleanup_linstor.py
++++ b/tests/test_cleanup_linstor.py
+@@ -85,6 +85,7 @@ class TestParentCheckedBeforeAnyWrite(unittest.TestCase):
+     def test_coalesce_already_done_is_not_checked(self):
+         # The merge was done before an interruption: only the relink is left.
+         self.sr.journaler.get.return_value = '1'
++        self.vdi.parent.getAllLeaves.return_value = []
+         for name in ('lock', 'unlock', 'scan', 'deleteVDI'):
+             setattr(self.sr, name, mock.Mock())
+         self.sr._coalesce(self.vdi)
+diff --git a/tests/test_linstorcowutil.py b/tests/test_linstorcowutil.py
+index c2e88eb0..5aad2a1d 100644
+--- a/tests/test_linstorcowutil.py
++++ b/tests/test_linstorcowutil.py
+@@ -190,7 +190,7 @@ class TestLinstorVolumeManagerImageInfo(unittest.TestCase):
+                 mock.patch.object(LinstorVolumeManager, '_destroy_resource', side_effect=Exception('in use')):
+             manager._build_volumes(repair=True)
+ 
+-        deleted_uuid = 'DELETED_' + VDI_UUID
++        deleted_uuid = 'DELETED_0_' + VDI_UUID
+         for prop in LinstorVolumeManager.IMAGE_INFO_PROPS:
+             self.assertEqual(get_prop(manager, deleted_uuid, prop), INVALID)
+         self.assertIsNone(get_prop(manager, VDI_UUID, LinstorVolumeManager.PROP_VOLUME_NAME))

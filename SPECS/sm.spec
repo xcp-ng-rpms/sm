@@ -9,7 +9,7 @@
 Summary: sm - XCP storage managers
 Name:    sm
 Version: 3.2.12
-Release: %{?xsrel}.1%{?dist}
+Release: %{?xsrel}.1.0.scan.1%{?dist}
 License: LGPL
 URL:  https://github.com/xapi-project/sm
 Source0: sm-3.2.12.tar.gz
@@ -324,6 +324,13 @@ Patch1217: 0217-fix-linstor-stop-retrying-volume-creation-when-clean.patch
 Patch1218: 0218-fix-LVMSR-fix-the-error-message-of-reset_leaf-218.patch
 Patch1219: 0219-fix-linstor-don-t-abort-GC-when-running-on-local-hos.patch
 Patch1220: 0220-fix-linstor-keep-DB-backups-out-of-DB-mountpoint-rob.patch
+Patch1221: 0221-perf-linstor-get-the-SR-s-VDI-uuids-in-one-XAPI-call.patch
+Patch1222: 0222-perf-linstor-don-t-query-the-disconnected-hosts-on-V.patch
+Patch1223: 0223-feat-linstor-cache-COW-image-info-in-the-LINSTOR-KV-.patch
+Patch1224: 0224-perf-linstor-load-the-image-info-without-a-thread-po.patch
+Patch1225: 0225-fix-linstor-allow-marking-the-KV-cache-as-dirty.patch
+Patch1226: 0226-fix-linstor-check-the-image-parent-of-each-child-bef.patch
+Patch1227: 0227-test-linstor-adapt-the-KV-cache-tests-to-the-rebased.patch
 
 %description
 This package contains storage backends used in XCP
@@ -648,6 +655,16 @@ then
 fi
 
 %changelog
+* Fri Dec 11 2026 Damien Thenot <damien.thenot@vates.tech> - 3.2.12-28.1.0.scan.1
+- Add new patches:
+  - 0221-perf-linstor-get-the-SR-s-VDI-uuids-in-one-XAPI-call.patch
+  - 0222-perf-linstor-don-t-query-the-disconnected-hosts-on-V.patch
+  - 0223-feat-linstor-cache-COW-image-info-in-the-LINSTOR-KV-.patch
+  - 0224-perf-linstor-load-the-image-info-without-a-thread-po.patch
+  - 0225-fix-linstor-allow-marking-the-KV-cache-as-dirty.patch
+  - 0226-fix-linstor-check-the-image-parent-of-each-child-bef.patch
+  - 0227-test-linstor-adapt-the-KV-cache-tests-to-the-rebased.patch
+
 * Thu Dec 10 2026 Ronan Abhamon <ronan.abhamon@vates.tech> - 3.2.12-28.1
 - Rebase on 3.2.12-28
 - Sync patches with our latest 3.2.12-8.3 branch
